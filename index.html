@@ -291,6 +291,64 @@
   .js .revela { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .js .revela.visivel { opacity: 1; transform: none; }
 
+  /* Prévia das animações (13/12/2026). */
+  /* 1. Abertura: a tela Hoje se monta. Faixas da cor do fundo da tela cobrem cada bloco e somem
+     uma a uma quando a imagem chega; a imagem em si fica parada, então nada muda no carregamento. */
+  .fone-monta { position: relative; }
+  .monta { display: none; }
+  .js .monta { display: block; position: absolute; inset: 9px; border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .monta i { position: absolute; left: 0; right: 0; background: var(--bg); }
+  .fone-monta.pronto .monta i { animation: monta-sai .55s ease-out both; animation-delay: calc(.25s + var(--n) * .2s); }
+  @keyframes monta-sai { to { opacity: 0; } }
+  .monta .brilho { position: absolute; left: 4.1%; right: 4.1%; top: 20.85%; height: 26.66%; border-radius: 4.5% / 7%;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .34) 50%, transparent 65%) no-repeat;
+    background-size: 260% 100%; background-position: 140% 0; }
+  .fone-monta.pronto .monta .brilho { animation: brilho 1.1s ease-in-out 1.6s both; }
+  @keyframes brilho { to { background-position: -40% 0; } }
+
+  /* 2. A lousa das aulas: vídeo curto que só toca com a seção na tela, com botão de pausar. */
+  .aula-vitrine { display: grid; gap: 28px; align-items: center; }
+  .aula-tit { font-size: 24px; letter-spacing: -0.03em; margin-bottom: 14px; }
+  .aula-texto p { color: var(--tinta2); font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
+  .aula-fone { margin: 0; }
+  .aula-fone .fone { max-width: 290px; }
+  .aula-fone .fone video { aspect-ratio: 390 / 776; }
+  .pausa { display: block; margin: 4px auto 0; min-height: 44px; padding: 0 8px; background: none; border: 0; cursor: pointer;
+    font: 700 13px var(--texto); color: var(--roxoE); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 3. Ponto Cego: o grifo corre sobre o trecho e o apontamento aparece ao lado, uma vez. */
+  .grifo-demo { display: grid; gap: 20px; max-width: 980px; margin: 0 auto; background: var(--card);
+    border: 1.5px solid var(--linha); border-radius: 20px; padding: 24px; }
+  .folha-rot { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3); margin: 0 0 10px; }
+  .folha-txt { font-size: 17px; line-height: 1.8; color: var(--tinta); margin: 0; }
+  .grifo { color: inherit; padding: 0 2px; border-radius: 3px; background: linear-gradient(var(--lilas), var(--lilas)) no-repeat 0 62% / 100% 70%; }
+  .ref { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 10px;
+    background: var(--roxo); color: #fff; font: 700 11px var(--texto); vertical-align: 2px; margin-left: 4px; }
+  .apontamentos { display: grid; gap: 12px; align-content: start; }
+  .apontamento { margin: 0; border-left: 4px solid var(--roxo); background: var(--reguaL); border-radius: 0 14px 14px 0;
+    padding: 14px 16px; font-size: 15px; line-height: 1.55; color: var(--tinta2); }
+  .apontamento b { color: var(--tinta); }
+  .apont-rot { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--roxoE); margin-bottom: 6px; }
+  .apont-rot .ref { margin-left: 0; vertical-align: 0; }
+  .js .grifo-demo .grifo { background-size: 0% 70%; transition: background-size 1s ease-out; }
+  .js .grifo-demo .folha-txt .ref, .js .grifo-demo .apontamento { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+  .js .grifo-demo.grifado .grifo { background-size: 100% 70%; }
+  .js .grifo-demo.grifado .g2 { transition-delay: 1.9s; }
+  .js .grifo-demo.grifado .folha-txt .ref, .js .grifo-demo.grifado .apontamento { opacity: 1; transform: none; }
+  .js .grifo-demo.grifado .r1, .js .grifo-demo.grifado .a1 { transition-delay: 1s; }
+  .js .grifo-demo.grifado .r2, .js .grifo-demo.grifado .a2 { transition-delay: 2.9s; }
+
+  @media (min-width: 860px) {
+    .aula-vitrine { grid-template-columns: .9fr 1.1fr; gap: 56px; }
+    .aula-fone { order: -1; }
+    .grifo-demo { grid-template-columns: 1.1fr .9fr; gap: 32px; padding: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .monta { display: none; }
+    .js .grifo-demo .grifo, .js .grifo-demo .folha-txt .ref, .js .grifo-demo .apontamento { transition: none; }
+  }
+
   @media (min-width: 860px) {
     body { padding-bottom: 0; }
     .w { padding: 0 24px; }
@@ -389,8 +447,17 @@
       <a data-evento="teste_abertura" class="elo" href="#teste">Ou teste agora uma questão do ENEM 2026</a>
       <p class="assinatura">Você constrói. A gente mostra por onde.</p>
     </div>
-    <div class="fone">
+    <div class="fone fone-monta">
       <img data-zoom src="telas/hoje.webp" width="780" height="1688" alt="Tela Hoje do Trilho: a sessão do dia pronta, o simulado e os assuntos em que você está travando">
+      <div class="monta" aria-hidden="true">
+        <i style="--n:0;top:0;height:7.2%"></i>
+        <i style="--n:1;top:7%;height:7.2%"></i>
+        <i style="--n:2;top:14%;height:6.2%"></i>
+        <i style="--n:3;top:20%;height:28.3%"></i>
+        <i style="--n:4;top:48.1%;height:26.2%"></i>
+        <i style="--n:5;top:74.1%;height:26%"></i>
+        <span class="brilho"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -590,6 +657,21 @@
     </div>
     <p class="nota-telas">Telas do app, com dados de exemplo. Toque para ampliar.</p>
 
+    <div class="aula-vitrine bloco-sep revela">
+      <div class="aula-texto">
+        <h3 class="aula-tit">Na lousa, a mediana muda de lugar quando a lista entra em ordem</h3>
+        <p>Esta é a aula de média, mediana e moda, o mesmo assunto da questão que você testou lá em cima. Na anotação fora de ordem, os dois valores do meio dariam 8,5 horas. Com a lista em ordem, a mediana cai para 6,5 horas.</p>
+        <p>É a mesma armadilha da alternativa B da questão 140: pegar o meio antes de ordenar a lista. A lousa avança um passo a cada toque.</p>
+      </div>
+      <figure class="aula-fone">
+        <div class="fone">
+          <video id="aula-video" muted loop playsinline preload="metadata" poster="telas/aula-lousa.webp" width="600" height="1194" aria-label="Animação da aula de média, mediana e moda: oito valores fora de ordem, os mesmos valores em ordem e a mediana de 6,5 horas entre o 6 e o 7"><source src="telas/aula-lousa.webm" type="video/webm"><source src="telas/aula-lousa.mp4" type="video/mp4"></video>
+        </div>
+        <figcaption class="nota-telas">Tela do app: três etapas da lousa na aula de média, mediana e moda.</figcaption>
+        <button type="button" class="pausa" id="aula-pausa" aria-pressed="false">Pausar animação</button>
+      </figure>
+    </div>
+
     <div class="grade g3 bloco-sep revela">
       <article class="bloco">
         <h3>Questões oficiais, de 2016 a 2026</h3>
@@ -632,6 +714,19 @@
     <div class="cabeca"><h2>Ponto Cego: o que falta no seu texto, apontado no próprio texto.</h2></div>
     <p>Você envia uma redação por semana, por foto, PDF ou texto. Em até 24 horas, ela volta com a nota de cada uma das cinco competências do ENEM, o trecho do seu texto que justifica cada nota e a <strong>lacuna nomeada</strong>: tese que não se sustenta, repertório que não cumpre função no argumento, proposta de intervenção sem agente. Junto vem o que treinar antes da próxima.</p>
     <p class="frase">O mercado pontua o texto pronto. O Ponto Cego diz o que faltou nele.</p>
+  </div>
+  <div class="w bloco-sep">
+    <figure class="grifo-demo revela" aria-label="Exemplo de correção: dois trechos de uma redação grifados, cada um com o que faltou nele">
+      <div>
+        <p class="folha-rot">Trecho de uma redação de exemplo</p>
+        <p class="folha-txt"><mark class="grifo g1">Como dizia Monteiro Lobato, um país se faz com homens e livros.</mark><span class="ref r1" aria-hidden="true">1</span> No Brasil de hoje, o acesso à leitura ainda depende do bairro em que a pessoa mora. <mark class="grifo g2">Segundo dados, muitos brasileiros não leem.</mark><span class="ref r2" aria-hidden="true">2</span> Por isso, a falta de bibliotecas nas periferias afasta os jovens dos livros.</p>
+      </div>
+      <div class="apontamentos">
+        <p class="apontamento a1"><span class="apont-rot"><span class="ref" aria-hidden="true">1</span>Competência II, tema e repertório</span>A citação abre o parágrafo e não volta. Falta dizer <b>o que ela prova</b> sobre o acesso à leitura hoje.</p>
+        <p class="apontamento a2"><span class="apont-rot"><span class="ref" aria-hidden="true">2</span>Competência II, tema e repertório</span>Dado sem fonte e sem número não conta como repertório. Diga de onde ele vem e quanto é.</p>
+      </div>
+    </figure>
+    <p class="nota-telas">Exemplo de correção, com os mesmos apontamentos das telas abaixo.</p>
   </div>
   <div class="w bloco-sep">
     <div class="vitrine revela">
@@ -1040,6 +1135,65 @@
         barra.classList.toggle('some', some);
       }, { rootMargin: '-30% 0px -30% 0px' }).observe(document.getElementById(id));
     });
+  })();
+
+
+  // Prévia das animações: a tela Hoje que se monta, a lousa e o grifo do Ponto Cego.
+  (function () {
+    var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var monta = document.querySelector('.fone-monta');
+    if (monta) {
+      // Começa com a imagem carregada e o celular na tela: no telefone, ele fica abaixo do texto.
+      var img = monta.querySelector('img');
+      var carregada = img.complete, vista = !('IntersectionObserver' in window);
+      var tentar = function () { if (carregada && vista) monta.classList.add('pronto'); };
+      if (!carregada) {
+        var ok = function () { carregada = true; tentar(); };
+        img.addEventListener('load', ok); img.addEventListener('error', ok);
+      }
+      if (!vista) {
+        var obsM = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { vista = true; obsM.disconnect(); tentar(); } });
+        }, { threshold: 0.3 });
+        obsM.observe(monta);
+      }
+      tentar();
+    }
+
+    // A lousa toca só com a seção na tela. Quem pediu menos movimento recebe a imagem parada
+    // e pode tocar pelo botão.
+    var video = document.getElementById('aula-video');
+    var botao = document.getElementById('aula-pausa');
+    if (video && botao) {
+      var pausado = parado, naTela = false;
+      var atualizar = function () {
+        if (naTela && !pausado) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+        else video.pause();
+        botao.textContent = pausado ? 'Tocar animação' : 'Pausar animação';
+        botao.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+      };
+      botao.addEventListener('click', function () { pausado = !pausado; atualizar(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { naTela = e.isIntersecting; });
+          atualizar();
+        }, { threshold: 0.35 }).observe(video);
+      } else naTela = true;
+      atualizar();
+    }
+
+    // O grifo corre uma vez, quando o exemplo está bem visível.
+    var demo = document.querySelector('.grifo-demo');
+    if (demo) {
+      if (parado || !('IntersectionObserver' in window)) demo.classList.add('grifado');
+      else {
+        var obs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { demo.classList.add('grifado'); obs.disconnect(); } });
+        }, { threshold: 0.55 });
+        obs.observe(demo);
+      }
+    }
   })();
 
   // Tela ampliada ao toque.
