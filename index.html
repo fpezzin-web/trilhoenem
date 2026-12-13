@@ -567,9 +567,10 @@
       </div>
       <div>
         <div class="fone">
-          <video autoplay muted loop playsinline preload="metadata" poster="telas/correcao.webp" width="600" height="1298" aria-label="Animação da tela de correção: o aluno marca a B, vê Quase, a resposta é C, e a explicação de cada alternativa"><source src="telas/correcao.mp4" type="video/mp4"></video>
+          <video id="correcao-video" muted loop playsinline preload="metadata" poster="telas/correcao.webp" width="600" height="1298" aria-label="Animação da tela de correção: o aluno marca a B, vê Quase, a resposta é C, e a explicação de cada alternativa"><source src="telas/correcao.mp4" type="video/mp4"></video>
         </div>
         <p class="nota-telas">Tela do app, com uma questão do acervo.</p>
+        <button type="button" class="pausa" id="correcao-pausa" aria-pressed="false">Pausar animação</button>
       </div>
     </div>
   </div>
@@ -1161,11 +1162,10 @@
       tentar();
     }
 
-    // A lousa toca só com a seção na tela. Quem pediu menos movimento recebe a imagem parada
-    // e pode tocar pelo botão.
-    var video = document.getElementById('aula-video');
-    var botao = document.getElementById('aula-pausa');
-    if (video && botao) {
+    // Os vídeos da correção e da lousa tocam só com a seção na tela, cada um com o seu botão de
+    // pausar. Quem pediu menos movimento recebe a imagem parada e pode tocar pelo botão.
+    var controlarVideo = function (video, botao) {
+      if (!video || !botao) return;
       var pausado = parado, naTela = false;
       var atualizar = function () {
         if (naTela && !pausado) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
@@ -1181,7 +1181,9 @@
         }, { threshold: 0.35 }).observe(video);
       } else naTela = true;
       atualizar();
-    }
+    };
+    controlarVideo(document.getElementById('correcao-video'), document.getElementById('correcao-pausa'));
+    controlarVideo(document.getElementById('aula-video'), document.getElementById('aula-pausa'));
 
     // O grifo corre uma vez, quando o exemplo está bem visível.
     var demo = document.querySelector('.grifo-demo');
