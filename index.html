@@ -407,6 +407,8 @@
   }
   window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
 </script>
+  <!-- Origem das vendas: escreve de onde a visita veio nos links da Hotmart (sck e xcod). -->
+  <script defer src="assets/origem.js" data-robo="https://kopen-vendas.kopen.workers.dev"></script>
 </head>
 <body>
 
@@ -966,7 +968,7 @@
     </nav>
     <p>Trilho é um produto da Kopen Desenvolvimento Pessoal e Tecnologia Educacional Ltda., CNPJ 63.503.969/0001-03. Contato: <a href="mailto:contato@trilhoenem.com.br">contato@trilhoenem.com.br</a></p>
     <p><a href="https://app.trilhoenem.com.br/termos#termos-de-uso">Termos de Uso</a> · <a href="https://app.trilhoenem.com.br/termos#politica-de-privacidade">Política de Privacidade</a></p>
-    <p>Esta página usa o Microsoft Clarity para medir como é lida. O app não usa.</p>
+    <p>Esta página usa o Microsoft Clarity para medir como é lida. Ela também guarda no seu navegador, por até 30 dias, por onde você chegou (um anúncio, o Instagram, um vídeo) e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada assinatura. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento. O app não usa nenhuma dessas medições.</p>
     <p>O Trilho não tem vínculo com o Inep nem com o Ministério da Educação. As questões do ENEM são provas públicas elaboradas pelo Inep.</p>
   </div>
 </footer>
@@ -990,20 +992,15 @@
     familia: 'https://pay.hotmart.com/N107612080E?off=nkxjrih3'
   };
 
-  // Cada botão manda o lugar dele no parâmetro src (resumo_solo, oferta_familia...), e a
-  // origem da visita (utm_source, utm_medium, utm_campaign) vai no sck. Os dois aparecem
-  // no relatório de vendas da Hotmart.
+  // Cada botão recebe o link do plano dele. A origem da visita (sck) e o número da visita
+  // (xcod) quem escreve é a etiqueta assets/origem.js, que junta a venda à visita no robô
+  // de vendas da Kopen. O src não vai junto: com ele, a Hotmart pode deixar o sck de lado.
+  // Qual botão foi clicado segue nos eventos do Clarity (data-evento).
   (function () {
-    var q = new URLSearchParams(location.search);
-    var origem = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return q.get(k); })
-      .filter(Boolean).join('_');
     document.querySelectorAll('.js-checkout').forEach(function (a) {
       var base = CHECKOUT[a.getAttribute('data-plano')];
       if (!base) return;
-      var url = new URL(base);
-      url.searchParams.set('src', a.getAttribute('data-src'));
-      if (origem) url.searchParams.set('sck', origem);
-      a.href = url.toString();
+      a.href = base;
       a.target = '_blank';
       a.rel = 'noopener';
     });
