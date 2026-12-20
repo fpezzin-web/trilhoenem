@@ -406,6 +406,23 @@
     })(document, 'script', 'zft12p7lhi');
   }
   window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+
+  // Pixel da Meta do Trilho (1527320249271119), separado do pixel do SIM. Mesma regra do
+  // Clarity: só no endereço oficial. Mede a visita e o clique para pagar, para os anúncios
+  // do Trilho. O app não carrega o pixel, e o robô de vendas não manda compras do Trilho à Meta.
+  window.fbq = window.fbq || function () {};
+  if (/(^|\.)trilhoenem\.com\.br$/.test(location.hostname)) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq&&f.fbq.callMethod)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1527320249271119');
+    fbq('track', 'PageView');
+  }
 </script>
   <!-- Origem das vendas: escreve de onde a visita veio nos links da Hotmart (sck e xcod). -->
   <script defer src="assets/origem.js" data-robo="https://kopen-vendas.kopen.workers.dev"></script>
@@ -968,7 +985,7 @@
     </nav>
     <p>Trilho é um produto da Kopen Desenvolvimento Pessoal e Tecnologia Educacional Ltda., CNPJ 63.503.969/0001-03. Contato: <a href="mailto:contato@trilhoenem.com.br">contato@trilhoenem.com.br</a></p>
     <p><a href="https://app.trilhoenem.com.br/termos#termos-de-uso">Termos de Uso</a> · <a href="https://app.trilhoenem.com.br/termos#politica-de-privacidade">Política de Privacidade</a></p>
-    <p>Esta página usa o Microsoft Clarity para medir como é lida. Ela também guarda no seu navegador, por até 30 dias, por onde você chegou (um anúncio, o Instagram, um vídeo) e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada assinatura. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento. O app não usa nenhuma dessas medições.</p>
+    <p>Esta página usa o Microsoft Clarity para medir como é lida e o Pixel da Meta para medir quem chega pelos anúncios do Trilho no Instagram e no Facebook. O pixel guarda um cookie da Meta no seu navegador e avisa à Meta quando a página é aberta e quando alguém clica para pagar. Não enviamos à Meta nome, e-mail nem dados de pagamento. Ela também guarda no seu navegador, por até 30 dias, por onde você chegou (um anúncio, o Instagram, um vídeo) e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada assinatura. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento. O app não usa nenhuma dessas medições.</p>
     <p>O Trilho não tem vínculo com o Inep nem com o Ministério da Educação. As questões do ENEM são provas públicas elaboradas pelo Inep.</p>
   </div>
 </footer>
@@ -1017,7 +1034,14 @@
     var a = e.target.closest ? e.target.closest('[data-evento]') : null;
     if (!a) return;
     var nome = a.getAttribute('data-evento');
-    if (nome.indexOf('assinar_') === 0) window.clarity('event', 'assinar');
+    if (nome.indexOf('assinar_') === 0) {
+      window.clarity('event', 'assinar');
+      // Pixel da Meta: início do checkout, com o plano (Solo ou Família).
+      window.fbq('track', 'InitiateCheckout', {
+        content_name: nome.indexOf('familia') !== -1 ? 'Trilho Família' : 'Trilho Solo',
+        currency: 'BRL'
+      });
+    }
     if (nome.indexOf('planos_') === 0) window.clarity('event', 'ver_planos');
     window.clarity('event', nome);
   });
