@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITA por Dentro: a matemática da 2ª fase</title>
+<meta name="description" content="Treine a solução escrita nas vinte questões de matemática da 2ª fase do ITA, de 2026 e de 2027: aulas animadas e caderno de 82 páginas, com exercícios e respostas.">
+<link rel="canonical" href="https://www.trilhoenem.com.br/ita/">
+<meta property="og:title" content="ITA por Dentro: a matemática da 2ª fase">
+<meta property="og:description" content="Vinte questões do ITA, de 2026 e 2027, explicadas em animação e escritas linha por linha.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.trilhoenem.com.br/ita/">
+<meta property="og:image" content="https://www.trilhoenem.com.br/ita/compartilhar.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#171030">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light;
+    --tinta: #171225; --tinta2: #544C68; --tinta3: #6B6480; --bg: #F4F2FB; --linha: #E0DAF0;
+    --roxo: #5B3FD8; --roxoE: #3D2A99; --roxoL: #EDE8FF; --lilas: #C9BEFF;
+    --noite: #171030; --noite2: #2B2060; --ambar: #FFC24B; --claro: #E5DEFF;
+    --verdeL: #E3F8F0; --verdeT: #0A7A55; --coralL: #FFEBE8; --coralT: #B33A28;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--tinta); font: 16px/1.6 var(--texto); overflow-x: clip; }
+  h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(36px, 5.2vw, 60px); letter-spacing: -.04em; line-height: 1.03; }
+  h2 { font-size: clamp(29px, 4.2vw, 44px); letter-spacing: -.035em; line-height: 1.07; }
+  h3 { font-size: 21px; letter-spacing: -.025em; line-height: 1.2; }
+  h4 { font-size: 18px; letter-spacing: -.02em; line-height: 1.2; }
+  p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  .w { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)); }
+  section { padding: clamp(56px, 8vw, 96px) 0; scroll-margin-top: 0; }
+  .lede { font-size: 18px; color: var(--tinta2); max-width: 38em; margin-top: 16px; }
+  .noite { background: var(--noite); color: #fff; }
+  .noite .lede, .noite p { color: var(--claro); }
+  .branco { background: #fff; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 26px; border-radius: 14px; border: 0;
+    background: var(--roxo); color: #fff; font: 700 16px/1.25 var(--texto); text-align: center; text-decoration: none; cursor: pointer; transition: background .15s; }
+  .botao:hover { background: var(--roxoE); }
+  .noite .botao { background: var(--ambar); color: var(--tinta); } .noite .botao:hover { background: #FFD482; }
+  .elo { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .rola:focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; }
+  .noite a:focus-visible, .noite button:focus-visible { outline-color: #fff; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 28px; }
+  .miudo { font-size: 14px; color: var(--tinta3); } .noite .miudo { color: var(--lilas); }
+
+  /* Vendas: a classe "vendas" no <html> só entra quando CHECKOUT tem o link da Hotmart. */
+  html:not(.vendas) .so-aberta, html.vendas .so-antes, html:not(.tem-aula1) .so-aula1, html:not(.tem-vsl) .vsl, html.tem-vsl .bolas { display: none !important; }
+
+  /* A faixa "O problema pede" é a mesma que fica no alto da tela em todas as aulas. */
+  .pede { display: inline-flex; border: 1.5px solid var(--ambar); border-radius: 10px; overflow: hidden; font-weight: 600; font-size: 15px; line-height: 1.35; }
+  .pede b { background: var(--ambar); color: var(--tinta); padding: 7px 12px; display: flex; align-items: center; flex: none; }
+  .pede span { padding: 7px 12px; }
+
+  .topo { background: #E4DEFB; }
+  .topo .w { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; }
+  .marca svg { height: 32px; width: auto; } .marca span { font: 800 26px/1 var(--display); letter-spacing: -.045em; }
+  .topo a.ir { font-weight: 700; font-size: 15px; color: var(--roxoE); min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #fff; text-decoration: none; }
+
+  .abertura { background: radial-gradient(circle at 74% 48%, #2A1D5C 0, #21184A 26%, var(--noite) 58%); padding: clamp(36px, 5vw, 64px) 0 clamp(52px, 6vw, 80px); overflow: hidden; }
+  .abertura .w { display: grid; gap: 28px; align-items: center; }
+  .abertura .nome { font: 800 22px/1.2 var(--display); letter-spacing: -.025em; color: var(--ambar); margin: 0 0 18px; }
+  .bolas { width: min(100%, 560px); margin: 0 auto; }
+  .bolas video { width: 100%; aspect-ratio: 1; -webkit-mask: radial-gradient(circle closest-side at 51.4% 50.5%, #000 86%, transparent 93%); mask: radial-gradient(circle closest-side at 51.4% 50.5%, #000 86%, transparent 93%); }
+  .bolas p { text-align: center; font-size: 14px; color: var(--lilas); margin: 4px 0 0; }
+  @media (max-width: 899px) { .bolas { width: min(78%, 340px); } }
+
+  .vsl video { width: 100%; aspect-ratio: 16/9; border-radius: 16px; border: 1px solid #40338A; background: #120C26; }
+  .trecho .pede { margin: 28px 0 14px; }
+  .trecho video { width: 100%; border-radius: 16px; background: #120C26; aspect-ratio: 16/9; border: 1px solid #40338A; }
+  .trecho .apoio { display: grid; gap: 12px 40px; margin-top: 22px; }
+
+  @media (min-width: 700px) { .trecho .pede { display: none; } .trecho video { margin-top: 28px; } }
+
+  .teste .w { display: grid; gap: 32px; align-items: center; }
+  .desenho svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+  .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 0; max-width: 460px; }
+  .opcoes button { min-height: 64px; border-radius: 14px; border: 2px solid var(--lilas); background: #fff; color: var(--tinta); font: 800 22px/1 var(--display); cursor: pointer; }
+  .opcoes button:hover { border-color: var(--roxo); background: var(--roxoL); }
+  .opcoes button.certa { background: var(--verdeL); border-color: var(--verdeT); color: var(--verdeT); }
+  .opcoes button.outra { background: var(--coralL); border-color: var(--coralT); color: var(--coralT); }
+  .retorno { min-height: 112px; margin-top: 18px; max-width: 34em; }
+  .retorno b { display: block; font: 800 20px/1.2 var(--display); margin-bottom: 4px; }
+
+  .rola { display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 340px); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 34px -20px 0; padding: 6px 20px 20px; }
+  .rola figure { margin: 0; scroll-snap-align: center; }
+  .rola button { padding: 0; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; display: block; box-shadow: 0 10px 26px rgba(43, 32, 96, .13); }
+  .rola figcaption { margin-top: 16px; color: var(--tinta2); font-size: 15px; line-height: 1.5; }
+  .rola figcaption b { display: block; font: 800 20px/1.2 var(--display); letter-spacing: -.02em; color: var(--tinta); margin-bottom: 4px; }
+
+  .prova { margin: 44px 0 18px; padding-bottom: 12px; border-bottom: 2px solid var(--roxo); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+  .prova h3 { font-size: 26px; } .prova span { color: var(--tinta2); font-size: 15px; }
+  .aulas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 48px; }
+  .aulas li { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--linha); align-items: start; }
+  .aulas img { border-radius: 8px; width: 100%; }
+  .aulas p { font-size: 15px; line-height: 1.45; color: var(--tinta2); margin: 5px 0 6px; }
+  .aulas span { font-size: 14px; font-weight: 600; color: var(--roxoE); }
+
+  .quem { display: grid; gap: 36px 64px; }
+  .quem p { color: var(--tinta2); font-size: 17px; margin-top: 12px; }
+
+  .oferta .w { display: grid; gap: 40px; align-items: start; }
+  .oferta ul { list-style: none; margin: 28px 0 0; padding: 0; }
+  .oferta li { padding: 16px 0; border-top: 1px solid #40338A; color: var(--claro); }
+  .oferta li b { display: block; color: #fff; font: 800 20px/1.25 var(--display); letter-spacing: -.02em; margin-bottom: 2px; }
+  .preco { background: #fff; color: var(--tinta); border-radius: 22px; padding: clamp(24px, 4vw, 36px); }
+  .noite .preco p { color: var(--tinta2); } .noite .preco .miudo { color: var(--tinta3); }
+  .preco .valor { font: 800 clamp(64px, 9vw, 88px)/1 var(--display); letter-spacing: -.05em; margin: 10px 0 6px; color: var(--tinta) !important; }
+  .preco .botao { width: 100%; margin: 14px 0 12px; }
+  .noite .preco .botao { background: var(--roxo); color: #fff; } .noite .preco .botao:hover { background: var(--roxoE); }
+  .preco .volta { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linha); }
+  .preco .volta b { color: var(--tinta); }
+  .preco .botao:focus-visible, .preco a:focus-visible { outline-color: var(--roxo) !important; }
+
+  .tem { margin: 20px 0 0; padding: 0; list-style: none; color: var(--claro); display: grid; gap: 10px; max-width: 36em; }
+  .tem li, .lista li { position: relative; padding-left: 24px; }
+  .tem li::before, .lista li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--ambar); }
+  .lista { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; color: var(--tinta2); font-size: 17px; } .lista li::before { background: var(--roxo); }
+  .dor .w { display: grid; gap: 36px 64px; align-items: center; }
+  .dor .lede { margin-bottom: 1em; } .dor p { max-width: 40em; } .dor a, .quem a { color: var(--roxoE); }
+  .folha { display: block; width: min(100%, 380px); margin: 0 auto; }
+  .usa { margin: 32px 0 0; display: grid; gap: 0 56px; }
+  .usa div { padding: 18px 0; border-top: 1px solid var(--linha); }
+  .usa dt { font: 800 20px/1.25 var(--display); letter-spacing: -.02em; } .usa dd { margin: 4px 0 0; color: var(--tinta2); }
+  .trecho .sub { font-size: 26px; margin: 36px 0 6px; }
+  .passos { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 16px; }
+  .passos li { background: #F5F2FF; border-radius: 20px; padding: 20px; display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; }
+  .passos svg { width: 100%; fill: none; stroke: var(--roxo); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+  .passos h3 { display: flex; align-items: center; gap: 10px; } .passos p { margin-top: 8px; color: var(--tinta2); font-size: 15px; line-height: 1.5; }
+  .passos span { width: 30px; height: 30px; border-radius: 50%; background: var(--roxo); color: #fff; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .passos li:last-child { background: var(--verdeL); } .passos li:last-child svg { stroke: var(--verdeT); } .passos li:last-child span { background: var(--verdeT); }
+  .duvidas { max-width: 800px; }
+  details { border-bottom: 1px solid var(--linha); }
+  summary { list-style: none; cursor: pointer; padding: 18px 44px 18px 0; font-weight: 600; font-size: 17px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 8px; top: 12px; font-size: 26px; font-weight: 400; color: var(--roxo); }
+  details[open] summary::after { content: "\2212"; }
+  details p { color: var(--tinta2); padding: 0 32px 20px 0; }
+
+  footer { background: #E4DEFB; padding: 40px 0; font-size: 14px; color: var(--tinta2); }
+  footer a { color: var(--roxoE); }
+  footer .redes { display: flex; gap: 8px; margin: 0 0 12px -10px; }
+  footer .redes a { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--roxoE); } footer .redes svg { width: 22px; height: 22px; }
+
+  dialog { border: 0; padding: 0; background: transparent; width: min(94vw, 860px); max-width: none; max-height: 94vh; overflow: auto; }
+  dialog::backdrop { background: rgba(23, 16, 48, .86); }
+  dialog img { width: max(100%, 780px); max-width: none; border-radius: 10px; }
+  dialog button { position: fixed; top: 14px; right: 14px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--roxo); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+
+  @media (min-width: 700px) { .aulas li { grid-template-columns: 170px 1fr; } }
+  @media (min-width: 900px) {
+    .abertura .w { grid-template-columns: 1.08fr .92fr; gap: 40px; }
+    .tem-vsl .abertura .w { grid-template-columns: .9fr 1.1fr; }
+    .trecho .apoio { grid-template-columns: 1.4fr 1fr; }
+    .teste .w { grid-template-columns: 1.15fr .85fr; gap: 64px; }
+    .rola { grid-auto-columns: 1fr; margin: 40px 0 0; padding: 0; overflow: visible; }
+    .aulas, .usa { grid-template-columns: 1fr 1fr; }
+    .dor .w { grid-template-columns: 1.35fr .65fr; }
+    .passos { grid-template-columns: repeat(4, 1fr); } .passos li { grid-template-columns: 1fr; align-content: start; padding: 26px 22px; } .passos svg { height: 130px; }
+    .quem { grid-template-columns: 1fr 1fr; }
+    .oferta .w { grid-template-columns: 1.1fr .9fr; gap: 72px; }
+  }
+  @media (max-width: 480px) { .pede { flex-direction: column; } .acoes .botao { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<!-- medicao -->
+<script>
+  // Mesma medição da página do Trilho: Clarity sem cookie e Pixel da Meta, só no endereço oficial.
+  // O pixel mede visita e clique para pagar. Compras não são enviadas à Meta.
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  window.fbq = window.fbq || function () {};
+  if (/(^|\.)trilhoenem\.com\.br$/.test(location.hostname)) {
+    (function (l, r, i) {
+      var t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      var y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(document, 'script', 'zft12p7lhi');
+    window.fbq = undefined;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1527320249271119');
+    fbq('track', 'PageView');
+  }
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+</script>
+<script defer src="../assets/origem.js" data-robo="https://kopen-vendas.kopen.workers.dev"></script>
+<!-- /medicao -->
+</head>
+<body>
+
+<header class="topo"><div class="w">
+  <a class="marca" href="https://www.trilhoenem.com.br/" aria-label="Trilho, página inicial"><svg viewBox="0 0 82 30" fill="none" aria-hidden="true">
+        <path d="M3 10 H79" stroke="#C9BEFF" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M3 20 H79" stroke="#C9BEFF" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M3 10 H41" stroke="#5B3FD8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M3 20 H41" stroke="#5B3FD8" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="9" y="4" width="4.5" height="22" rx="2.25" fill="#5B3FD8"/>
+        <rect x="21" y="4" width="4.5" height="22" rx="2.25" fill="#5B3FD8"/>
+        <rect x="33" y="4" width="4.5" height="22" rx="2.25" fill="#12B981"/>
+        <rect x="45" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
+        <rect x="57" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
+        <rect x="69" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
+      </svg><span>trilho</span></a>
+  <a class="ir" href="#oferta" data-evento="ita_ver_oferta">Ver o preço</a>
+</div></header>
+
+<main>
+<section class="abertura noite">
+  <div class="w">
+    <div>
+      <p class="nome">ITA por Dentro: a matemática da 2ª fase</p>
+      <h1>Você entende o vídeo inteiro e trava quando pega o lápis</h1>
+      <p class="lede">Na 2ª fase do ITA, a prova de matemática pede o caminho escrito. Aqui você treina essa escrita nas vinte questões de 2026 e de 2027, cada uma com aula animada, solução linha por linha e exercícios para fazer no papel.</p>
+      <ul class="tem">
+        <li>Uma aula de 4 a 7 minutos por questão, com o que o problema pede sempre na tela</li>
+        <li>A solução escrita como iria para a folha da prova</li>
+        <li>Quatro exercícios depois de cada aula, do simples ao nível do ITA</li>
+      </ul>
+      <div class="acoes">
+        <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_abertura">Quero estudar as vinte questões</a>
+        <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_abertura">Me avise pelo WhatsApp</a>
+        <a class="elo" href="#trecho" data-evento="ita_ver_trecho">Ver um trecho da aula</a>
+      </div>
+      <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. O curso vai custar R$&nbsp;97, em pagamento único.</span><span class="so-aberta">R$&nbsp;97, pagamento único, com 7 dias de garantia.</span></p>
+    </div>
+    <div class="bolas">
+      <video autoplay muted loop playsinline poster="bolas.webp" width="560" height="560" aria-label="Quatro esferas coloridas, encostadas umas nas outras, giram dentro de uma esfera maior"><source src="bolas.mp4" type="video/mp4"></video>
+      <p>Questão 5 da 2ª fase do ITA 2026, na Aula 7</p>
+    </div>
+    <div class="vsl"></div>
+  </div>
+</section>
+
+<section class="dor" id="dor">
+  <div class="w">
+    <div>
+      <h2>O vídeo acaba, e a folha continua em branco</h2>
+      <p class="lede">Você assiste à resolução e acompanha cada passo, a ponto de adivinhar a próxima linha. No dia seguinte, pega a mesma questão e um lápis. O resultado você lembra. A primeira linha demora a sair.</p>
+      <p>Isso acontece porque ler uma solução e escrever uma solução são dois trabalhos. No primeiro, alguém escolheu o caminho por você. No segundo, a escolha é sua, e cada passagem precisa de um motivo.</p>
+      <p>O ITA pontua esse segundo trabalho. Os critérios publicados pela banca dividem os pontos por etapa e, em várias questões de matemática, dizem que foram avaliadas a clareza das explicações e a organização. Na questão 7 de 2027, respostas por chute, por inspeção ou sem justificativa não foram pontuadas.</p>
+      <p class="miudo">Critérios no site do ITA: <a href="https://www.vestibular.ita.br/provas/2026_gabaritos_e_criterios_de_pontuacao.pdf" target="_blank" rel="noopener">2026</a> e <a href="https://www.vestibular.ita.br/provas/2027_gabaritos_e_criterios_de_pontuacao.pdf" target="_blank" rel="noopener">2027</a></p>
+    </div>
+    <svg class="folha" viewBox="0 0 400 440" role="img" aria-label="Folha pautada com a palavra Solução escrita no alto e todas as outras linhas vazias, com um lápis parado ao lado">
+      <rect x="30" y="20" width="320" height="400" rx="14" fill="#fff" stroke="#C9BEFF" stroke-width="3"/>
+      <path d="M78 20v400" stroke="#FFB9AE" stroke-width="2"/>
+      <path d="M30 100h320M30 144h320M30 188h320M30 232h320M30 276h320M30 320h320M30 364h320" stroke="#DDD5F7" stroke-width="2"/>
+      <text x="94" y="92" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="30" fill="#3D2A99">Solução</text>
+      <g transform="translate(100 142) rotate(36)"><path d="M0 0l34-13v26z" fill="#F3D9B1"/><path d="M0 0l12-4.6v9.2z" fill="#171225"/><path d="M34-13h170v26H34z" fill="#FFC24B"/><path d="M34-4h170v8H34z" fill="#F0A91F"/><path d="M204-13h16v26h-16z" fill="#C9BEFF"/><path d="M220-13h16a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-16z" fill="#FF8A78"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="branco">
+  <div class="w">
+    <h2>O que você já usa ajuda, e deixa uma parte por sua conta</h2>
+    <dl class="usa">
+      <div><dt>Resolução no YouTube</dt><dd>Mostra o raciocínio de quem sabe. A escrita da sua solução e o treino ficam para depois.</dd></div>
+      <div><dt>PDF de cursinho</dt><dd>Traz a resposta e os passos principais. Quando uma passagem é pulada, você precisa descobrir de onde ela veio.</dd></div>
+      <div><dt>Lista de exercícios</dt><dd>Dá volume. Se só houver o resultado no fim, o caminho fica sem conferência.</dd></div>
+      <div><dt>Gabarito do ITA</dt><dd>Mostra o que valeu ponto. Ele foi feito para corrigir, e o estudo de cada passo continua com você.</dd></div>
+    </dl>
+    <p class="lede">Dá para juntar tudo isso por conta própria. O caderno já traz reunido, questão por questão.</p>
+  </div>
+</section>
+
+<section class="trecho noite" id="trecho" style="background:#120C26">
+  <div class="w">
+    <h2>Confira antes de comprar</h2>
+    <p class="lede">O curso é novo e ainda não tem depoimento de aluno. No lugar dele, fica o próprio material para você examinar: um trecho da Aula 7, as quatro páginas dela no caderno e um exercício.</p>
+    <h3 class="sub">O enunciado dá quatro esferas e nenhuma medida</h3>
+    <p>A figura entra num cubo, e dali sai a conta.</p>
+    <div class="pede"><b>O problema pede</b><span>O volume da bola grande é quantas vezes o volume das quatro bolas pequenas juntas?</span></div>
+    <video controls preload="none" playsinline poster="trecho-aula-07.webp" width="1280" height="720" id="trecho-video"><source src="trecho-aula-07.mp4" type="video/mp4"><track kind="captions" src="trecho-aula-07.vtt" srclang="pt-BR" label="Português" default></video>
+    <div class="apoio">
+      <p>O pedido da questão e as medidas já encontradas ficam na tela a aula inteira. Quando a conta fica longa, você olha para cima e lembra o que está procurando.</p>
+      <p class="miudo">Trecho de 54 segundos, com som e legenda. A aula completa tem 5min02.</p>
+    </div>
+    <p class="so-aula1"><a class="elo js-aula1" href="#" target="_blank" rel="noopener" data-evento="ita_aula1">Assistir à Aula 1 inteira, de graça, no YouTube</a></p>
+  </div>
+</section>
+
+<section class="branco" id="caderno">
+  <div class="w">
+    <h2>A mesma questão, nas quatro páginas do caderno</h2>
+    <p class="lede">O caderno de 82 páginas é a parte principal do curso. Em matemática, cada linha pode ser conferida por quem lê, e por isso a solução está inteira nele. As vinte aulas seguem este modelo.</p>
+    <div class="rola" tabindex="0" role="group" aria-label="As quatro páginas de uma aula">
+      <figure><button type="button" data-zoom><img src="folha-frente.webp" width="1075" height="1521" loading="lazy" alt="Página 1 da Aula 7: o que o problema pede, as fórmulas e as etapas do vídeo com os minutos"></button><figcaption><b>O mapa da questão</b>O que o problema pede, as fórmulas e em que minuto do vídeo está cada etapa.</figcaption></figure>
+      <figure><button type="button" data-zoom><img src="folha-verso.webp" width="1075" height="1521" loading="lazy" alt="Página 2 da Aula 7: a solução escrita, da hipótese à conclusão"></button><figcaption><b>A solução escrita</b>Da hipótese à conclusão, uma linha embaixo da outra, como se escreve na prova.</figcaption></figure>
+      <figure><button type="button" data-zoom><img src="folha-treino.webp" width="1075" height="1521" loading="lazy" alt="Página 3 da Aula 7: quatro exercícios, do mais simples ao nível ITA"></button><figcaption><b>O treino</b>Quatro exercícios, do mais simples ao nível ITA, e uma lista para refazer a questão de memória.</figcaption></figure>
+      <figure><button type="button" data-zoom><img src="folha-respostas.webp" width="1075" height="1521" loading="lazy" alt="Página 4 da Aula 7: as respostas resolvidas do treino"></button><figcaption><b>As respostas</b>Cada exercício resolvido por escrito, para você conferir o caminho além do número.</figcaption></figure>
+    </div>
+    <p class="miudo" style="margin-top:20px">Toque numa página para ampliar.</p>
+  </div>
+</section>
+
+<section class="teste" id="teste">
+  <div class="w">
+    <div>
+      <h2>Tente a versão com duas bolas</h2>
+      <p class="lede">Toda aula termina com um exercício parecido, para você usar a ideia que acabou de ver. Este é o da Aula 7.</p>
+      <p style="font-size:18px;margin-top:20px"><strong>Duas bolas iguais, encostadas, estão dentro da menor esfera possível. O volume da esfera grande é quantas vezes o das duas bolas juntas?</strong></p>
+      <div class="opcoes" id="opcoes" role="group" aria-label="Escolha uma resposta">
+        <button type="button" data-t="Você comparou os raios" data-p="O raio da grande é mesmo o dobro do raio da pequena. Como o volume usa o raio ao cubo, a esfera grande vale 2³ = 8 bolas pequenas. Falta dividir por duas.">2 vezes</button>
+        <button type="button" data-certa data-t="Isso, 4 vezes" data-p="Com raio pequeno 1, o raio grande é 2. O volume da grande equivale a 2³ = 8 bolas pequenas. Dividido por duas bolas, dá 4.">4 vezes</button>
+        <button type="button" data-t="Falta um passo" data-p="A esfera grande equivale a 2³ = 8 bolas pequenas, e a conta está certa até aqui. O problema compara com as duas bolas juntas: 8 dividido por 2.">8 vezes</button>
+      </div>
+      <div class="retorno" id="retorno" aria-live="polite"><p class="miudo">Escolha uma resposta para ver a explicação.</p></div>
+    </div>
+    <div class="desenho">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Duas bolas iguais, lado a lado, encostadas no centro de uma esfera maior">
+        <defs>
+          <radialGradient id="g1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D9CCFF"/><stop offset="1" stop-color="#8B6CF0"/></radialGradient>
+          <radialGradient id="g2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#F5B83D"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="#E4DEFB" stroke="#5B3FD8" stroke-width="4"/>
+        <circle cx="105" cy="200" r="95" fill="url(#g1)"/><circle cx="295" cy="200" r="95" fill="url(#g2)"/>
+        <g id="medidas" visibility="hidden" stroke="#171225" stroke-width="4" stroke-linecap="round">
+          <path d="M295 200 V105"/><path d="M200 200 V10"/>
+          <g stroke="none" fill="#171225" font-family="Inter, sans-serif" font-weight="700" font-size="24"><text x="306" y="160">1</text><text x="212" y="80">2</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="branco" id="metodo">
+  <div class="w">
+    <h2>Método do Caderno Fechado</h2>
+    <p class="lede">Cada questão passa por quatro momentos, com o mesmo material. No último, o caderno começa fechado.</p>
+    <ol class="passos">
+      <li><svg viewBox="0 0 280 250" aria-hidden="true"><path fill="#fff" d="M50 20h150v210H50z"/><path d="M75 60h100M75 90h70"/><path stroke="#B9ACF0" stroke-dasharray="4 18" d="M75 135h100M75 165h100M75 195h60"/><path fill="#fff" d="M165 175l70-85 25 20-70 85-32 14z"/></svg><div><h3><span>1</span>Tentar</h3><p>Leia o que o problema pede e tente por alguns minutos. Marque onde travou.</p></div></li>
+      <li><svg viewBox="0 0 280 250" aria-hidden="true"><rect fill="#fff" x="25" y="35" width="230" height="150" rx="16"/><path fill="#5B3FD8" d="M120 78v64l54-32z"/><path d="M40 222h200"/><circle fill="#5B3FD8" cx="110" cy="222" r="9"/></svg><div><h3><span>2</span>Assistir</h3><p>Veja a aula com o PDF aberto. O pedido da questão e a etapa atual ficam na tela.</p></div></li>
+      <li><svg viewBox="0 0 280 250" aria-hidden="true"><path fill="#fff" d="M140 50c-30-20-70-24-115-20v175c45-4 85 0 115 20 30-20 70-24 115-20V30c-45-4-85 0-115 20z"/><path d="M140 50v175M50 70h60M50 100h60M50 130h60M50 160h40M170 70h55M170 100h55M170 130h55M170 160h55"/></svg><div><h3><span>3</span>Treinar</h3><p>Leia a solução linha por linha e faça os quatro exercícios numa folha separada.</p></div></li>
+      <li><svg viewBox="0 0 280 250" aria-hidden="true"><rect fill="#12B981" x="20" y="60" width="105" height="150" rx="10"/><path stroke="#fff" d="M42 60v150"/><path fill="#fff" d="M150 30h110v190H150z"/><path d="M170 65h70M170 95h70M170 125h70M170 155h45M180 190l12 12 26-28"/></svg><div><h3><span>4</span>Refazer</h3><p>No dia seguinte, feche o caderno e escreva a solução da primeira linha à última. Depois abra e confira.</p></div></li>
+    </ol>
+    <p class="lede">O quarto momento mostra o que ficou. Se faltar uma linha, você já sabe o que estudar em seguida.</p>
+    <div class="acoes"><a class="botao" href="#oferta" data-evento="ita_ver_curso">Ver o que vem no curso</a></div>
+  </div>
+</section>
+
+<section id="aulas">
+  <div class="w">
+    <h2>As vinte aulas, uma por questão</h2>
+    <p class="lede">As primeiras pedem soma, multiplicação e atenção ao desenho. Ao longo do curso entram matrizes, polinômios, logaritmo e trigonometria, com os termos novos explicados na própria aula.</p>
+    <div class="prova"><h3>Prova de 2026</h3><span>Aulas 1 a 10</span></div>
+    <ol class="aulas">
+        <li><img src="aula-01.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>1. Pontos escondidos</h4><p>Quantos pontos de coordenadas inteiras cabem em um octaedro. A contagem fica simples quando o sólido é cortado em andares.</p><span>Questão 1 · 7min00</span></div></li>
+        <li><img src="aula-02.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>2. O trio que soma cem</h4><p>Como contar trios de números que somam cem sem escrever todos eles.</p><span>Questão 8 · 5min15</span></div></li>
+        <li><img src="aula-03.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>3. O alvo de 33 círculos</h4><p>A área vermelha de um alvo, com um atalho para a área dos anéis.</p><span>Questão 4 · 5min03</span></div></li>
+        <li><img src="aula-04.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>4. A matriz que cresce</h4><p>O que acontece com uma matriz multiplicada por ela mesma muitas vezes.</p><span>Questão 2 · 5min37</span></div></li>
+        <li><img src="aula-05.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>5. O polinômio escondido</h4><p>Três pistas revelam um polinômio de grau 4 e as suas raízes.</p><span>Questão 7 · 6min08</span></div></li>
+        <li><img src="aula-06.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>6. A questão que trava</h4><p>A condição impressa leva a uma contradição, e o ITA anulou a questão. A aula mostra onde ela aparece e resolve uma versão corrigida.</p><span>Questão 6 · 5min34</span></div></li>
+        <li><img src="aula-07.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>7. Quatro bolas dentro de uma</h4><p>Um cubo imaginário ajuda a comparar os volumes de cinco esferas.</p><span>Questão 5 · 5min02</span></div></li>
+        <li><img src="aula-08.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>8. Dois círculos que se cruzam</h4><p>Os raios de duas circunferências e a área do pedaço em comum.</p><span>Questão 10 · 5min45</span></div></li>
+        <li><img src="aula-09.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>9. O paralelogramo apagado</h4><p>Um vértice, duas retas e um círculo bastam para reconstruir a figura.</p><span>Questão 3 · 4min58</span></div></li>
+        <li><img src="aula-10.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>10. A reta que só encosta</h4><p>As retas que tocam uma hipérbole em um ponto só.</p><span>Questão 9 · 5min52</span></div></li>
+    </ol>
+    <div class="prova"><h3>Prova de 2027</h3><span>Aulas 11 a 20</span></div>
+    <ol class="aulas">
+        <li><img src="aula-11.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>11. Dez números em escada</h4><p>Todas as progressões aritméticas de dez números naturais que somam 435.</p><span>Questão 1 · 4min28</span></div></li>
+        <li><img src="aula-12.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>12. A fração que vira inteiro</h4><p>Uma divisão de polinômios mostra quando a fração dá um número inteiro.</p><span>Questão 7 · 4min29</span></div></li>
+        <li><img src="aula-13.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>13. Seis números escondidos</h4><p>Um sistema com seis incógnitas fica menor quando três delas andam juntas.</p><span>Questão 6 · 4min25</span></div></li>
+        <li><img src="aula-14.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>14. O retângulo que gira</h4><p>Onde um retângulo pode encostar nos quatro lados de outro.</p><span>Questão 8 · 5min06</span></div></li>
+        <li><img src="aula-15.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>15. O polinômio palíndromo</h4><p>Uma troca de letra baixa o grau e revela as sete raízes.</p><span>Questão 4 · 5min34</span></div></li>
+        <li><img src="aula-16.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>16. A equação que desenha</h4><p>As raízes complexas de uma equação formam um octógono regular.</p><span>Questão 3 · 4min27</span></div></li>
+        <li><img src="aula-17.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>17. Uma questão de uma linha</h4><p>Logaritmo, potência e módulo na mesma desigualdade, resolvida em dois casos.</p><span>Questão 2 · 4min55</span></div></li>
+        <li><img src="aula-18.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>18. O triângulo e o barbante</h4><p>Um perímetro fixo esconde uma elipse, e ela leva ao ponto procurado.</p><span>Questão 5 · 4min35</span></div></li>
+        <li><img src="aula-19.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>19. O corte na pirâmide</h4><p>A área da figura que aparece quando um plano corta uma pirâmide.</p><span>Questão 9 · 4min31</span></div></li>
+        <li><img src="aula-20.webp" width="560" height="315" loading="lazy" alt="">
+          <div><h4>20. Só um inteiro serve</h4><p>Quais números inteiros uma função com senos e cossenos consegue alcançar.</p><span>Questão 10 · 4min46</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="branco">
+  <div class="w quem">
+    <div><h2>É para você que</h2>
+      <ul class="lista">
+        <li>estuda para o ITA e quer treinar a parte dissertativa de matemática</li>
+        <li>faz cursinho e procura um material curto para acompanhar as aulas</li>
+        <li>estuda por conta própria e precisa de solução escrita para conferir</li>
+        <li>gosta de matemática e quer entender essas questões com calma</li>
+      </ul></div>
+    <div><h2>Procure outro material se</h2>
+      <ul class="lista">
+        <li>você precisa da preparação completa, com física, química, português e inglês</li>
+        <li>você quer alguém corrigindo a sua solução. O curso traz as respostas para conferência e não inclui correção individual</li>
+        <li>você espera garantia de aprovação. O curso não promete isso</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="oferta noite" id="oferta">
+  <div class="w">
+    <div>
+      <h2>O que você recebe</h2>
+      <ul>
+        <li><b>Caderno de estudo, 82 páginas em PDF</b>A parte principal do curso. São quatro páginas por aula: o mapa da questão, a solução escrita linha por linha, o treino e as respostas.</li>
+        <li><b>20 aulas animadas, 1h44 no total</b>Uma por questão, com legenda. As Aulas 1 a 10 tratam da prova de 2026, e as Aulas 11 a 20, da prova de 2027.</li>
+        <li><b>80 exercícios de treino</b>Quatro por aula, do simples ao nível do ITA, com as respostas.</li>
+        <li><b>Bônus: a matemática da 1ª fase de 2026</b>As 12 questões objetivas resolvidas em passos, com o ponto em que é fácil errar. PDF de 14 páginas, incluído no curso.</li>
+      </ul>
+    </div>
+    <div class="preco">
+      <h3>Tudo num pagamento só</h3>
+      <p class="valor">R$&nbsp;97</p>
+      <p>Pagamento único. No cartão, em até 12 vezes, com a taxa da Hotmart.</p>
+      <p>São R$&nbsp;4,85 por questão estudada, com aula, solução escrita e treino.</p>
+      <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_oferta">Quero estudar as vinte questões</a>
+      <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_oferta">Me avise pelo WhatsApp</a>
+      <p class="miudo so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</p>
+      <p class="miudo so-aberta">A compra e as aulas ficam na Hotmart.</p>
+      <p class="volta"><b>7 dias para conhecer o material.</b> Escolha uma questão, siga os quatro momentos e veja como fica a sua folha. Se o curso não servir para você, peça o reembolso pela Hotmart em até 7 dias depois da compra. O valor volta inteiro.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w quem">
+    <div><h2>Quem fez</h2>
+      <p>O ITA por Dentro é do Trilho, marca de estudos da Kopen. As soluções escritas são do Trilho, com as contas conferidas por computador.</p>
+      <p>A narração usa voz de inteligência artificial. O curso é independente e não tem vínculo com o Instituto Tecnológico de Aeronáutica.</p></div>
+    <div><h2>Se travar no acesso, fale com a gente</h2>
+      <p>As aulas e os PDFs ficam na área de membros da Hotmart. Dúvidas sobre compra e acesso são respondidas pelo e-mail <a href="mailto:contato@trilhoenem.com.br">contato@trilhoenem.com.br</a>.</p>
+      <p>O estudo é por conta própria, com as respostas no caderno. O curso não inclui aula ao vivo nem correção de soluções.</p></div>
+  </div>
+</section>
+
+<section class="branco" id="perguntas">
+  <div class="w"><div class="duvidas">
+    <h2 style="margin-bottom:24px">Perguntas antes de comprar</h2>
+    <details><summary>Preciso saber muita matemática para acompanhar?</summary><p>As aulas explicam os termos novos antes da conta, e a teoria completa fica fora do curso. As questões continuam sendo do ITA, e é normal pausar, voltar e refazer no papel.</p></details>
+    <details><summary>As respostas são oficiais?</summary><p>As soluções escritas são do Trilho. O ITA publica gabarito e critérios de pontuação no site dele, e as nossas respostas finais foram comparadas com esse documento. Batem em 19 questões. A questão 6 de 2026 foi anulada, e a Aula 6 trabalha com o enunciado corrigido.</p></details>
+    <details><summary>Por que pagar, se há resolução gratuita?</summary><p>Porque aqui a solução escrita, o treino e as respostas estão no mesmo caderno, com um roteiro para refazer cada questão. Se você já faz esse trabalho por conta própria e ele funciona, talvez o curso não seja necessário.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>As aulas somam 1h44. O trabalho no papel depende de você. Uma sugestão é estudar a questão num dia e refazer no outro.</p></details>
+    <details><summary>O curso cobre toda a matemática do ITA?</summary><p>Não. Ele trata das vinte questões dissertativas de 2026 e de 2027, além das 12 objetivas do bônus.</p></details>
+    <details><summary>O app do Trilho está incluído?</summary><p>Não. O app é um treino para o ENEM, vendido à parte.</p></details>
+    <details><summary>Tenho menos de 18 anos. Posso comprar?</summary><p>Peça a um responsável para fazer a compra.</p></details>
+    <p style="margin-top:28px"><a class="elo" style="color:var(--roxoE)" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_duvida">Tirar outra dúvida pelo WhatsApp</a></p>
+  </div></div>
+</section>
+
+<section class="noite fim">
+  <div class="w">
+    <h2>Vinte questões, um caderno e a sua letra na folha</h2>
+    <p class="lede">Você tenta, assiste, treina e, no dia seguinte, escreve a solução com o caderno fechado.</p>
+    <div class="acoes">
+        <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_fim">Quero estudar as vinte questões</a>
+        <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_fim">Me avise pelo WhatsApp</a>
+    </div>
+    <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</span><span class="so-aberta">R$&nbsp;97, pagamento único, ou em até 12 vezes no cartão, com a taxa da Hotmart. Garantia de 7 dias.</span></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <nav class="redes" aria-label="Trilho nas redes sociais">
+      <a data-evento="instagram" href="https://www.instagram.com/trilho.enem/" target="_blank" rel="noopener" aria-label="Instagram do Trilho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a data-evento="tiktok" href="https://www.tiktok.com/@trilho.enem" target="_blank" rel="noopener" aria-label="TikTok do Trilho">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg>
+      </a>
+      <a data-evento="youtube" href="https://www.youtube.com/@TrilhoENEM" target="_blank" rel="noopener" aria-label="YouTube do Trilho">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>
+      </a>
+    </nav>
+  <p>Trilho é um produto da Kopen Desenvolvimento Pessoal e Tecnologia Educacional Ltda., CNPJ 63.503.969/0001-03. Contato: <a href="mailto:contato@trilhoenem.com.br">contato@trilhoenem.com.br</a></p>
+  <p><a href="https://app.trilhoenem.com.br/termos#politica-de-privacidade">Política de Privacidade</a></p>
+  <p>Esta página usa o Microsoft Clarity para medir como é lida e o Pixel da Meta para medir quem chega pelos anúncios. O pixel guarda um cookie da Meta no seu navegador e avisa à Meta quando a página é aberta e quando alguém clica para pagar. Não enviamos à Meta nome, e-mail nem dados de pagamento. A página também guarda no seu navegador, por até 30 dias, por onde você chegou e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada venda. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento.</p>
+  <p>Curso independente, sem vínculo com o Instituto Tecnológico de Aeronáutica (ITA) e sem promessa de aprovação.</p>
+</div></footer>
+
+<dialog id="zoom" aria-label="Página ampliada"><button type="button" aria-label="Fechar">×</button><img src="" alt=""></dialog>
+
+<script>
+{
+  // Para abrir as vendas: cole aqui o link de pagamento da Hotmart. Vazio, a página fica em "avisar quando abrir".
+  const CHECKOUT = '';
+  // Quando a Aula 1 estiver no YouTube: cole aqui o endereço do vídeo.
+  const AULA1 = '';
+
+  // Quando o vídeo de vendas (16:9) estiver pronto: 'video-de-vendas', com .mp4, .vtt e .webp nesta pasta. Entra na abertura, no lugar das bolas.
+  const VIDEO = '';
+
+  const raiz = document.documentElement;
+  if (CHECKOUT) {
+    raiz.classList.add('vendas');
+    document.querySelectorAll('.js-comprar').forEach(a => { a.href = CHECKOUT; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  if (AULA1) { raiz.classList.add('tem-aula1'); document.querySelector('.js-aula1').href = AULA1; }
+
+  if (VIDEO) {
+    raiz.classList.add('tem-vsl');
+    document.querySelector('.vsl').innerHTML = `<video controls preload="none" playsinline width="1280" height="720" poster="${VIDEO}.webp"><source src="${VIDEO}.mp4" type="video/mp4"><track kind="captions" src="${VIDEO}.vtt" srclang="pt-BR" label="Português" default></video>`;
+  }
+
+  const medir = nome => window.clarity && window.clarity('event', nome);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-evento]');
+    if (!a) return;
+    medir(a.dataset.evento);
+    if (CHECKOUT && a.classList.contains('js-comprar') && window.fbq) window.fbq('track', 'InitiateCheckout', { content_name: 'ITA por Dentro', currency: 'BRL', value: 97 });
+  });
+  document.getElementById('trecho-video').addEventListener('play', () => medir('ita_trecho_play'), { once: true });
+
+  const botoes = document.querySelectorAll('#opcoes button'), retorno = document.getElementById('retorno');
+  botoes.forEach(b => b.addEventListener('click', () => {
+    const certa = 'certa' in b.dataset;
+    botoes.forEach(x => { x.className = ''; x.setAttribute('aria-pressed', x === b); });
+    b.className = certa ? 'certa' : 'outra';
+    const t = document.createElement('b'), p = document.createElement('p');
+    t.textContent = b.dataset.t; p.textContent = b.dataset.p;
+    retorno.replaceChildren(t, p);
+    document.getElementById('medidas').setAttribute('visibility', 'visible');
+    medir(certa ? 'ita_teste_certa' : 'ita_teste_outra');
+  }));
+
+  const zoom = document.getElementById('zoom');
+  document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    const i = b.querySelector('img'), z = zoom.querySelector('img');
+    z.src = i.getAttribute('src'); z.alt = i.alt; zoom.showModal();
+  }));
+  zoom.addEventListener('click', e => { if (e.target.tagName !== 'IMG') zoom.close(); });
+
+  const bolas = document.querySelector('.bolas video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bolas.removeAttribute('autoplay'); bolas.pause(); }
+}
+</script>
+</body>
+</html>
