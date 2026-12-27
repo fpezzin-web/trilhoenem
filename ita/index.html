@@ -116,6 +116,9 @@
   .preco { background: #fff; color: var(--tinta); border-radius: 22px; padding: clamp(24px, 4vw, 36px); }
   .noite .preco p { color: var(--tinta2); } .noite .preco .miudo { color: var(--tinta3); }
   .preco .valor { font: 800 clamp(64px, 9vw, 88px)/1 var(--display); letter-spacing: -.05em; margin: 10px 0 6px; color: var(--tinta) !important; }
+  .preco .valor { margin-top: 20px; font-size: clamp(50px, 5.6vw, 68px); white-space: nowrap; }
+  .preco .valor small { display: block; font-size: 24px; letter-spacing: -.02em; margin-bottom: 4px; } .preco .valor sup { font-size: .45em; vertical-align: .75em; line-height: 0; letter-spacing: 0; }
+  .preco .avista { font-size: 20px; margin-bottom: 10px; } .preco .avista b { color: var(--tinta); }
   .preco .botao { width: 100%; margin: 14px 0 12px; }
   .noite .preco .botao { background: var(--roxo); color: #fff; } .noite .preco .botao:hover { background: var(--roxoE); }
   .preco .volta { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linha); }
@@ -236,7 +239,7 @@
         <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_abertura">Me avise pelo WhatsApp</a>
         <a class="elo" href="#trecho" data-evento="ita_ver_trecho">Ver um trecho da aula</a>
       </div>
-      <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. O curso vai custar R$&nbsp;97, em pagamento único.</span><span class="so-aberta">R$&nbsp;97, pagamento único, com 7 dias de garantia.</span></p>
+      <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. O curso vai custar R$&nbsp;97, em pagamento único.</span><span class="so-aberta">12x de R$&nbsp;10,03 no cartão, com a taxa do parcelamento, ou R$&nbsp;97,00 à vista. Garantia de 7 dias.</span></p>
     </div>
     <div class="bolas">
       <video autoplay muted loop playsinline poster="bolas.webp" width="560" height="560" aria-label="Quatro esferas coloridas, encostadas umas nas outras, giram dentro de uma esfera maior"><source src="bolas.mp4" type="video/mp4"></video>
@@ -436,11 +439,12 @@
       </ul>
     </div>
     <div class="preco">
-      <h3>Tudo num pagamento só</h3>
-      <p class="valor">R$&nbsp;97</p>
-      <p>Pagamento único. No cartão, em até 12 vezes, com a taxa da Hotmart.</p>
+      <h3>ITA por Dentro</h3>
+      <p class="valor"><small>12x de</small> R$&nbsp;10,03<sup>*</sup></p>
+      <p class="avista">ou <b>R$&nbsp;97,00</b> à vista</p>
+      <p class="miudo">* No cartão, pela Hotmart, com a taxa do parcelamento. Total parcelado: R$&nbsp;120,36.</p>
       <p><b>Acesso por 1 ano</b>, a contar da compra.</p>
-      <p>São R$&nbsp;4,85 por questão estudada, com aula, solução escrita e treino.</p>
+      <p>À vista, são R$&nbsp;4,85 por questão estudada, com aula, solução escrita e treino.</p>
       <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_oferta">Quero estudar as vinte questões</a>
       <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_oferta">Me avise pelo WhatsApp</a>
       <p class="miudo so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</p>
@@ -484,7 +488,7 @@
         <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_fim">Quero estudar as vinte questões</a>
         <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_fim">Me avise pelo WhatsApp</a>
     </div>
-    <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</span><span class="so-aberta">R$&nbsp;97, pagamento único, ou em até 12 vezes no cartão, com a taxa da Hotmart. Acesso por 1 ano e garantia de 7 dias.</span></p>
+    <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</span><span class="so-aberta">12x de R$&nbsp;10,03 no cartão, com a taxa do parcelamento, ou R$&nbsp;97,00 à vista. Acesso por 1 ano e garantia de 7 dias.</span></p>
   </div>
 </section>
 </main>
