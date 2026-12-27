@@ -63,6 +63,9 @@
   .marca svg { height: 32px; width: auto; } .marca span { font: 800 26px/1 var(--display); letter-spacing: -.045em; }
   .topo a.ir { font-weight: 700; font-size: 15px; color: var(--roxoE); min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #fff; text-decoration: none; }
 
+  .topo .curto { display: none; }
+  @media (max-width: 480px) { .topo .longo { display: none; } .topo .curto { display: inline; } .topo a.ir { padding: 0 12px; font-size: 14px; white-space: nowrap; } }
+
   .abertura { background: radial-gradient(circle at 74% 48%, #2A1D5C 0, #21184A 26%, var(--noite) 58%); padding: clamp(36px, 5vw, 64px) 0 clamp(52px, 6vw, 80px); overflow: hidden; }
   .abertura .w { display: grid; gap: 28px; align-items: center; }
   .abertura .nome { font: 800 22px/1.2 var(--display); letter-spacing: -.025em; color: var(--ambar); margin: 0 0 18px; }
@@ -212,7 +215,7 @@
         <rect x="57" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
         <rect x="69" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
       </svg><span>trilho</span></a>
-  <a class="ir" href="#oferta" data-evento="ita_ver_oferta">Ver o preço</a>
+  <a class="ir" href="#oferta" data-evento="ita_ver_oferta">Adquirir o&nbsp;<span class="longo">ITA por Dentro</span><span class="curto">curso</span></a>
 </div></header>
 
 <main>
