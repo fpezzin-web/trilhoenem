@@ -64,7 +64,8 @@
   .topo a.ir { font-weight: 700; font-size: 15px; color: #fff; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #075E41; text-decoration: none; }
 
   .topo a.ir:hover { background: #054A33; }
-  @media (max-width: 480px) { .topo a.ir { padding: 0 14px; font-size: 14px; } }
+  .junto { white-space: nowrap; }
+  @media (max-width: 480px) { .topo a.ir { padding: 5px 14px; font-size: 14px; line-height: 1.2; text-align: center; } .topo .junto { display: block; } }
   @media (max-width: 380px) { .topo .w { gap: 8px; } .topo .marca { gap: 7px; } .topo .marca svg { height: 24px; } .topo .marca span { font-size: 21px; } }
 
   .abertura { background: radial-gradient(circle at 74% 48%, #2A1D5C 0, #21184A 26%, var(--noite) 58%); padding: clamp(36px, 5vw, 64px) 0 clamp(52px, 6vw, 80px); overflow: hidden; }
@@ -219,7 +220,7 @@
         <rect x="57" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
         <rect x="69" y="4" width="4.5" height="22" rx="2.25" fill="#C9BEFF"/>
       </svg><span>trilho</span></a>
-  <a class="ir" href="#oferta" data-evento="ita_ver_oferta">Quero pegar o lápis</a>
+  <a class="ir" href="#oferta" data-evento="ita_ver_oferta"><span>Quero ver o <span class="junto">ITA por dentro</span></span></a>
 </div></header>
 
 <main>
@@ -235,7 +236,7 @@
         <li>Quatro exercícios depois de cada aula, do simples ao nível do ITA</li>
       </ul>
       <div class="acoes">
-        <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_abertura">Quero estudar as vinte questões</a>
+        <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_abertura">Quero resolver as questões do&nbsp;ITA</a>
         <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_abertura">Me avise pelo WhatsApp</a>
         <a class="elo" href="#trecho" data-evento="ita_ver_trecho">Ver um trecho da aula</a>
       </div>
@@ -445,7 +446,7 @@
       <p class="miudo">* No cartão, pela Hotmart, com a taxa do parcelamento. Total parcelado: R$&nbsp;120,36.</p>
       <p><b>Acesso por 1 ano</b>, a contar da compra.</p>
       <p>À vista, são R$&nbsp;4,85 por questão estudada, com aula, solução escrita e treino.</p>
-      <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_oferta">Quero estudar as vinte questões</a>
+      <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_oferta">Quero resolver as questões do&nbsp;ITA</a>
       <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_oferta">Me avise pelo WhatsApp</a>
       <p class="miudo so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</p>
       <p class="miudo so-aberta">A compra e as aulas ficam na Hotmart.</p>
@@ -485,7 +486,7 @@
     <h2>Vinte questões, um caderno e a sua letra na folha</h2>
     <p class="lede">Você tenta, assiste, treina e, no dia seguinte, escreve a solução com o caderno fechado.</p>
     <div class="acoes">
-        <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_fim">Quero estudar as vinte questões</a>
+        <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_fim">Quero resolver as questões do&nbsp;ITA</a>
         <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_fim">Me avise pelo WhatsApp</a>
     </div>
     <p class="miudo" style="margin-top:14px"><span class="so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</span><span class="so-aberta">12x de R$&nbsp;10,03 no cartão, com a taxa do parcelamento, ou R$&nbsp;97,00 à vista. Acesso por 1 ano e garantia de 7 dias.</span></p>
