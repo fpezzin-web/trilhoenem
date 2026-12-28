@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ITA por Dentro: a matemática da 2ª fase</title>
-<meta name="description" content="Treine a solução escrita nas vinte questões de matemática da 2ª fase do ITA, de 2026 e de 2027: aulas animadas e caderno de 82 páginas, com exercícios e respostas.">
+<meta name="description" content="As vinte questões de matemática da 2ª fase do ITA, de 2026 e de 2027, abertas por dentro: aulas animadas e caderno de 82 páginas, com a solução linha por linha, exercícios e respostas.">
 <link rel="canonical" href="https://www.trilhoenem.com.br/ita/">
 <meta property="og:title" content="ITA por Dentro: a matemática da 2ª fase">
 <meta property="og:description" content="Vinte questões do ITA, de 2026 e 2027, explicadas em animação e escritas linha por linha.">
@@ -50,7 +50,7 @@
   .miudo { font-size: 14px; color: var(--tinta3); } .noite .miudo { color: var(--lilas); }
 
   /* Vendas: a classe "vendas" no <html> só entra quando CHECKOUT tem o link da Hotmart. */
-  html:not(.vendas) .so-aberta, html.vendas .so-antes, html:not(.tem-aula1) .so-aula1, html:not(.tem-vsl) .vsl, html.tem-vsl .bolas { display: none !important; }
+  html:not(.vendas) .so-aberta, html.vendas .so-antes, html:not(.tem-aula1) .so-aula1 { display: none !important; }
 
   /* A faixa "O problema pede" é a mesma que fica no alto da tela em todas as aulas. */
   .pede { display: inline-flex; border: 1.5px solid var(--ambar); border-radius: 10px; overflow: hidden; font-weight: 600; font-size: 15px; line-height: 1.35; }
@@ -76,7 +76,6 @@
   .bolas p { text-align: center; font-size: 14px; color: var(--lilas); margin: 4px 0 0; }
   @media (max-width: 899px) { .bolas { width: min(78%, 340px); } }
 
-  .vsl video { width: 100%; aspect-ratio: 16/9; border-radius: 16px; border: 1px solid #40338A; background: #120C26; }
   .trecho .pede { margin: 28px 0 14px; }
   .trecho video { width: 100%; border-radius: 16px; background: #120C26; aspect-ratio: 16/9; border: 1px solid #40338A; }
   .trecho .apoio { display: grid; gap: 12px 40px; margin-top: 22px; }
@@ -132,7 +131,10 @@
   .lista { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; color: var(--tinta2); font-size: 17px; } .lista li::before { background: var(--roxo); }
   .dor .w { display: grid; gap: 36px 64px; align-items: center; }
   .dor .lede { margin-bottom: 1em; } .dor p { max-width: 40em; } .dor a, .quem a { color: var(--roxoE); }
-  .folha { display: block; width: min(100%, 380px); margin: 0 auto; }
+  .muda { display: grid; gap: 14px; max-width: 420px; width: 100%; margin: 0 auto; }
+  .muda div { background: #fff; border: 1.5px solid var(--linha); border-radius: 18px; padding: 20px 22px; }
+  .muda b { font-size: 14px; color: var(--roxoE); } .muda p { font: 700 21px/1.35 var(--display); letter-spacing: -.02em; margin-top: 6px; }
+  .muda mark { background: var(--roxoL); color: var(--roxoE); padding: 0 6px; border-radius: 6px; } .muda div:last-child { border-color: var(--ambar); } .muda div:last-child mark { background: var(--ambar); color: var(--tinta); }
   .usa { margin: 32px 0 0; display: grid; gap: 0 56px; }
   .usa div { padding: 18px 0; border-top: 1px solid var(--linha); }
   .usa dt { font: 800 20px/1.25 var(--display); letter-spacing: -.02em; } .usa dd { margin: 4px 0 0; color: var(--tinta2); }
@@ -164,7 +166,6 @@
   @media (min-width: 700px) { .aulas li { grid-template-columns: 170px 1fr; } }
   @media (min-width: 900px) {
     .abertura .w { grid-template-columns: 1.08fr .92fr; gap: 40px; }
-    .tem-vsl .abertura .w { grid-template-columns: .9fr 1.1fr; }
     .trecho .apoio { grid-template-columns: 1.4fr 1fr; }
     .teste .w { grid-template-columns: 1.15fr .85fr; gap: 64px; }
     .rola { grid-auto-columns: 1fr; margin: 40px 0 0; padding: 0; overflow: visible; }
@@ -228,11 +229,11 @@
   <div class="w">
     <div>
       <p class="nome">ITA por Dentro: a matemática da 2ª fase</p>
-      <h1>Você entende o vídeo inteiro e trava quando pega o lápis</h1>
-      <p class="lede">Na 2ª fase do ITA, a prova de matemática pede o caminho escrito. Aqui você treina essa escrita nas vinte questões de 2026 e de 2027, cada uma com aula animada, solução linha por linha e exercícios para fazer no papel.</p>
+      <h1>Você quer resolver a matemática do ITA como faca quente corta manteiga</h1>
+      <p class="lede">A faca esquenta antes da prova, uma questão por vez. Aqui estão as vinte questões de matemática da 2ª fase de 2026 e de 2027, abertas por dentro, para você treinar até o caminho ficar conhecido.</p>
       <ul class="tem">
         <li>Uma aula de 4 a 7 minutos por questão, com o que o problema pede sempre na tela</li>
-        <li>A solução escrita como iria para a folha da prova</li>
+        <li>A solução inteira, linha por linha, para você ver de onde sai cada passo</li>
         <li>Quatro exercícios depois de cada aula, do simples ao nível do ITA</li>
       </ul>
       <div class="acoes">
@@ -246,26 +247,23 @@
       <video autoplay muted loop playsinline poster="bolas.webp" width="560" height="560" aria-label="Quatro esferas coloridas, encostadas umas nas outras, giram dentro de uma esfera maior"><source src="bolas.mp4" type="video/mp4"></video>
       <p>Questão 5 da 2ª fase do ITA 2026, na Aula 7</p>
     </div>
-    <div class="vsl"></div>
   </div>
 </section>
 
 <section class="dor" id="dor">
   <div class="w">
     <div>
-      <h2>O vídeo acaba, e a folha continua em branco</h2>
-      <p class="lede">Você assiste à resolução e acompanha cada passo, a ponto de adivinhar a próxima linha. No dia seguinte, pega a mesma questão e um lápis. O resultado você lembra. A primeira linha demora a sair.</p>
-      <p>Isso acontece porque ler uma solução e escrever uma solução são dois trabalhos. No primeiro, alguém escolheu o caminho por você. No segundo, a escolha é sua, e cada passagem precisa de um motivo.</p>
-      <p>O ITA pontua esse segundo trabalho. Os critérios publicados pela banca dividem os pontos por etapa e, em várias questões de matemática, dizem que foram avaliadas a clareza das explicações e a organização. Na questão 7 de 2027, respostas por chute, por inspeção ou sem justificativa não foram pontuadas.</p>
+      <h2>Na aula parece fácil. Aí mudam uma palavra do enunciado</h2>
+      <p class="lede">Você assiste à resolução e entende tudo. No simulado, a questão vem um pouco diferente, quarenta minutos vão embora, e o colega do lado já está na terceira.</p>
+      <p>A facilidade dele tem história. Quem bate o olho e vê o caminho costuma já ter passado por outros parecidos, resolvendo por conta própria.</p>
+      <p>Entender uma questão resolvida e resolver a próxima são coisas diferentes. Na primeira, alguém escolheu o caminho por você. Na segunda, a escolha é sua.</p>
+      <p>O ITA também olha para esse caminho. Os critérios publicados pela banca dividem os pontos por etapa e, em várias questões de matemática, dizem que foram avaliadas a clareza das explicações e a organização. Na questão 7 de 2027, respostas por chute, por inspeção ou sem justificativa não foram pontuadas.</p>
       <p class="miudo">Critérios no site do ITA: <a href="https://www.vestibular.ita.br/provas/2026_gabaritos_e_criterios_de_pontuacao.pdf" target="_blank" rel="noopener">2026</a> e <a href="https://www.vestibular.ita.br/provas/2027_gabaritos_e_criterios_de_pontuacao.pdf" target="_blank" rel="noopener">2027</a></p>
     </div>
-    <svg class="folha" viewBox="0 0 400 440" role="img" aria-label="Folha pautada com a palavra Solução escrita no alto e todas as outras linhas vazias, com um lápis parado ao lado">
-      <rect x="30" y="20" width="320" height="400" rx="14" fill="#fff" stroke="#C9BEFF" stroke-width="3"/>
-      <path d="M78 20v400" stroke="#FFB9AE" stroke-width="2"/>
-      <path d="M30 100h320M30 144h320M30 188h320M30 232h320M30 276h320M30 320h320M30 364h320" stroke="#DDD5F7" stroke-width="2"/>
-      <text x="94" y="92" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="30" fill="#3D2A99">Solução</text>
-      <g transform="translate(100 142) rotate(36)"><path d="M0 0l34-13v26z" fill="#F3D9B1"/><path d="M0 0l12-4.6v9.2z" fill="#171225"/><path d="M34-13h170v26H34z" fill="#FFC24B"/><path d="M34-4h170v8H34z" fill="#F0A91F"/><path d="M204-13h16v26h-16z" fill="#C9BEFF"/><path d="M220-13h16a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-16z" fill="#FF8A78"/></g>
-    </svg>
+    <div class="muda">
+      <div><b>Na aula</b><p>O volume da esfera grande é quantas vezes o das <mark>quatro</mark> bolas juntas?</p></div>
+      <div><b>No simulado</b><p>O volume da esfera grande é quantas vezes o das <mark>duas</mark> bolas juntas?</p></div>
+    </div>
   </div>
 </section>
 
@@ -273,19 +271,19 @@
   <div class="w">
     <h2>O que você já usa ajuda, e deixa uma parte por sua conta</h2>
     <dl class="usa">
-      <div><dt>Resolução no YouTube</dt><dd>Mostra o raciocínio de quem sabe. A escrita da sua solução e o treino ficam para depois.</dd></div>
+      <div><dt>Resolução no YouTube</dt><dd>Mostra o raciocínio de quem sabe. O treino para a próxima questão fica por sua conta.</dd></div>
       <div><dt>PDF de cursinho</dt><dd>Traz a resposta e os passos principais. Quando uma passagem é pulada, você precisa descobrir de onde ela veio.</dd></div>
       <div><dt>Lista de exercícios</dt><dd>Dá volume. Se só houver o resultado no fim, o caminho fica sem conferência.</dd></div>
       <div><dt>Gabarito do ITA</dt><dd>Mostra o que valeu ponto. Ele foi feito para corrigir, e o estudo de cada passo continua com você.</dd></div>
     </dl>
-    <p class="lede">Dá para juntar tudo isso por conta própria. O caderno já traz reunido, questão por questão.</p>
+    <p class="lede">Dá para juntar tudo isso por conta própria. No caderno, a solução, o treino e as respostas já estão reunidos, questão por questão.</p>
   </div>
 </section>
 
 <section class="trecho noite" id="trecho" style="background:#120C26">
   <div class="w">
     <h2>Confira antes de comprar</h2>
-    <p class="lede">O curso é novo e ainda não tem depoimento de aluno. No lugar dele, fica o próprio material para você examinar: um trecho da Aula 7, as quatro páginas dela no caderno e um exercício.</p>
+    <p class="lede">O curso acabou de abrir e ainda não tem depoimento de aluno. No lugar dele, fica o próprio material para você examinar: um trecho da Aula 7, as quatro páginas dela no caderno e um exercício.</p>
     <h3 class="sub">O enunciado dá quatro esferas e nenhuma medida</h3>
     <p>A figura entra num cubo, e dali sai a conta.</p>
     <div class="pede"><b>O problema pede</b><span>O volume da bola grande é quantas vezes o volume das quatro bolas pequenas juntas?</span></div>
@@ -345,14 +343,14 @@
 <section class="branco" id="metodo">
   <div class="w">
     <h2>Método do Caderno Fechado</h2>
-    <p class="lede">Cada questão passa por quatro momentos, com o mesmo material. No último, o caderno começa fechado.</p>
+    <p class="lede">É assim que a faca esquenta. Cada questão passa por quatro momentos, e no último você resolve com o caderno fechado.</p>
     <ol class="passos">
       <li><svg viewBox="0 0 280 250" aria-hidden="true"><path fill="#fff" d="M50 20h150v210H50z"/><path d="M75 60h100M75 90h70"/><path stroke="#B9ACF0" stroke-dasharray="4 18" d="M75 135h100M75 165h100M75 195h60"/><path fill="#fff" d="M165 175l70-85 25 20-70 85-32 14z"/></svg><div><h3><span>1</span>Tentar</h3><p>Leia o que o problema pede e tente por alguns minutos. Marque onde travou.</p></div></li>
       <li><svg viewBox="0 0 280 250" aria-hidden="true"><rect fill="#fff" x="25" y="35" width="230" height="150" rx="16"/><path fill="#5B3FD8" d="M120 78v64l54-32z"/><path d="M40 222h200"/><circle fill="#5B3FD8" cx="110" cy="222" r="9"/></svg><div><h3><span>2</span>Assistir</h3><p>Veja a aula com o PDF aberto. O pedido da questão e a etapa atual ficam na tela.</p></div></li>
       <li><svg viewBox="0 0 280 250" aria-hidden="true"><path fill="#fff" d="M140 50c-30-20-70-24-115-20v175c45-4 85 0 115 20 30-20 70-24 115-20V30c-45-4-85 0-115 20z"/><path d="M140 50v175M50 70h60M50 100h60M50 130h60M50 160h40M170 70h55M170 100h55M170 130h55M170 160h55"/></svg><div><h3><span>3</span>Treinar</h3><p>Leia a solução linha por linha e faça os quatro exercícios numa folha separada.</p></div></li>
-      <li><svg viewBox="0 0 280 250" aria-hidden="true"><rect fill="#12B981" x="20" y="60" width="105" height="150" rx="10"/><path stroke="#fff" d="M42 60v150"/><path fill="#fff" d="M150 30h110v190H150z"/><path d="M170 65h70M170 95h70M170 125h70M170 155h45M180 190l12 12 26-28"/></svg><div><h3><span>4</span>Refazer</h3><p>No dia seguinte, feche o caderno e escreva a solução da primeira linha à última. Depois abra e confira.</p></div></li>
+      <li><svg viewBox="0 0 280 250" aria-hidden="true"><rect fill="#12B981" x="20" y="60" width="105" height="150" rx="10"/><path stroke="#fff" d="M42 60v150"/><path fill="#fff" d="M150 30h110v190H150z"/><path d="M170 65h70M170 95h70M170 125h70M170 155h45M180 190l12 12 26-28"/></svg><div><h3><span>4</span>Refazer</h3><p>No dia seguinte, feche o caderno e resolva a questão do começo ao fim. Depois abra e confira.</p></div></li>
     </ol>
-    <p class="lede">O quarto momento mostra o que ficou. Se faltar uma linha, você já sabe o que estudar em seguida.</p>
+    <p class="lede">O quarto momento mostra o que ficou. Se faltar um passo, você já sabe o que estudar em seguida. São vinte questões, e dá para começar por uma só.</p>
     <div class="acoes"><a class="botao" href="#oferta" data-evento="ita_ver_curso">Ver o que vem no curso</a></div>
   </div>
 </section>
@@ -414,7 +412,7 @@
   <div class="w quem">
     <div><h2>É para você que</h2>
       <ul class="lista">
-        <li>estuda para o ITA e quer treinar a parte dissertativa de matemática</li>
+        <li>estuda para o ITA e quer resolver a prova de matemática com mais facilidade</li>
         <li>faz cursinho e procura um material curto para acompanhar as aulas</li>
         <li>estuda por conta própria e precisa de solução escrita para conferir</li>
         <li>gosta de matemática e quer entender essas questões com calma</li>
@@ -444,13 +442,13 @@
       <p class="valor"><small>12x de</small> R$&nbsp;10,03<sup>*</sup></p>
       <p class="avista">ou <b>R$&nbsp;97,00</b> à vista</p>
       <p class="miudo">* No cartão, pela Hotmart, com a taxa do parcelamento. Total parcelado: R$&nbsp;120,36.</p>
-      <p><b>Acesso por 1 ano</b>, a contar da compra.</p>
+      <p>Pagamento único, com <b>1 ano de acesso</b> a contar da compra.</p>
       <p>À vista, são R$&nbsp;4,85 por questão estudada, com aula, solução escrita e treino.</p>
       <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_oferta">Quero resolver as questões do&nbsp;ITA</a>
       <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_oferta">Me avise pelo WhatsApp</a>
       <p class="miudo so-antes">As vendas ainda não abriram. Mande a mensagem, e a gente avisa você no dia.</p>
       <p class="miudo so-aberta">A compra e as aulas ficam na Hotmart.</p>
-      <p class="volta"><b>7 dias para conhecer o material.</b> Escolha uma questão, siga os quatro momentos e veja como fica a sua folha. Se o curso não servir para você, peça o reembolso pela Hotmart em até 7 dias depois da compra. O valor volta inteiro.</p>
+      <p class="volta"><b>7 dias para conhecer o material.</b> Escolha uma questão, siga os quatro momentos e veja se o caminho ficou mais claro. Se o curso não servir para você, peça o reembolso pela Hotmart em até 7 dias depois da compra. O valor volta inteiro.</p>
     </div>
   </div>
 </section>
@@ -472,7 +470,8 @@
     <details><summary>Preciso saber muita matemática para acompanhar?</summary><p>As aulas explicam os termos novos antes da conta, e a teoria completa fica fora do curso. As questões continuam sendo do ITA, e é normal pausar, voltar e refazer no papel.</p></details>
     <details><summary>As respostas são oficiais?</summary><p>As soluções escritas são do Trilho. O ITA publica gabarito e critérios de pontuação no site dele, e as nossas respostas finais foram comparadas com esse documento. Batem em 19 questões. A questão 6 de 2026 foi anulada, e a Aula 6 trabalha com o enunciado corrigido.</p></details>
     <details><summary>Por que pagar, se há resolução gratuita?</summary><p>Porque aqui a solução escrita, o treino e as respostas estão no mesmo caderno, com um roteiro para refazer cada questão. Se você já faz esse trabalho por conta própria e ele funciona, talvez o curso não seja necessário.</p></details>
-    <details><summary>Quanto tempo leva?</summary><p>As aulas somam 1h44. O trabalho no papel depende de você. Uma sugestão é estudar a questão num dia e refazer no outro.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>As aulas somam 1h44. O tempo de tentar, treinar e refazer depende de você. Uma sugestão é estudar a questão num dia e refazer no outro.</p></details>
+    <details><summary>O curso garante que a prova vai ficar fácil?</summary><p>Não. Ele traz um jeito de treinar, com vinte questões para você conhecer mais caminhos. O resultado depende do seu estudo e da prova do ano.</p></details>
     <details><summary>Por quanto tempo tenho acesso?</summary><p>Por 1 ano, a contar da data da compra.</p></details>
     <details><summary>O curso cobre toda a matemática do ITA?</summary><p>Não. Ele trata das vinte questões dissertativas de 2026 e de 2027, além das 12 objetivas do bônus.</p></details>
     <details><summary>O app do Trilho está incluído?</summary><p>Não. O app é um treino para o ENEM, vendido à parte.</p></details>
@@ -483,8 +482,8 @@
 
 <section class="noite fim">
   <div class="w">
-    <h2>Vinte questões, um caderno e a sua letra na folha</h2>
-    <p class="lede">Você tenta, assiste, treina e, no dia seguinte, escreve a solução com o caderno fechado.</p>
+    <h2>Esquente a faca antes da prova</h2>
+    <p class="lede">São vinte questões do ITA, uma por vez, para você treinar o olhar que procura o caminho. A próxima prova vai trazer outras, e o treino vai com você.</p>
     <div class="acoes">
         <a class="botao so-aberta js-comprar" href="#oferta" data-evento="ita_comprar_fim">Quero resolver as questões do&nbsp;ITA</a>
         <a class="botao so-antes" href="https://wa.me/5527999507096?text=Ol%C3%A1!%20Quero%20saber%20quando%20abrir%20o%20ITA%20por%20Dentro." target="_blank" rel="noopener" data-evento="ita_aviso_fim">Me avise pelo WhatsApp</a>
@@ -521,8 +520,6 @@
   // Quando a Aula 1 estiver no YouTube: cole aqui o endereço do vídeo.
   const AULA1 = '';
 
-  // Quando o vídeo de vendas (16:9) estiver pronto: 'video-de-vendas', com .mp4, .vtt e .webp nesta pasta. Entra na abertura, no lugar das bolas.
-  const VIDEO = '';
 
   const raiz = document.documentElement;
   if (CHECKOUT) {
@@ -531,10 +528,6 @@
   }
   if (AULA1) { raiz.classList.add('tem-aula1'); document.querySelector('.js-aula1').href = AULA1; }
 
-  if (VIDEO) {
-    raiz.classList.add('tem-vsl');
-    document.querySelector('.vsl').innerHTML = `<video controls preload="none" playsinline width="1280" height="720" poster="${VIDEO}.webp"><source src="${VIDEO}.mp4" type="video/mp4"><track kind="captions" src="${VIDEO}.vtt" srclang="pt-BR" label="Português" default></video>`;
-  }
 
   const medir = nome => window.clarity && window.clarity('event', nome);
   document.addEventListener('click', e => {
