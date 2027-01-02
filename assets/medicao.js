@@ -113,7 +113,8 @@
     });
     if (!escolha()) abrir(false);
   }
-  if (escolha() === 'sim') carregar();
+  // Quem visitou a página antes do aviso ainda pode ter o cookie antigo do Pixel: sem aceite, ele sai.
+  if (escolha() === 'sim') carregar(); else desligar();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
 })();
