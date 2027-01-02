@@ -4,14 +4,14 @@
 // o Pixel avisa a visita e a ida ao pagamento. Compras do Trilho nunca vão à Meta.
 // A escolha vale por 180 dias neste navegador e muda no botão "Preferências de medição" do rodapé
 // (qualquer elemento com data-preferencias-medicao).
-// O texto daqui, o do rodapé e o item 2.7 da Política de Privacidade dizem a mesma coisa: mudou
-// um, mude os outros.
+// O texto daqui, o do rodapé e o de privacidade/index.html dizem a mesma coisa: mudou um, mude os
+// outros.
 (function () {
   'use strict';
   var PIXEL = '1527320249271119';
   var CHAVE = 'trilho_medicao';
   var VALE = 180 * 24 * 3600 * 1000;
-  var POLITICA = 'https://app.trilhoenem.com.br/termos#politica-de-privacidade';
+  var POLITICA = '/privacidade/';
   // A prévia no computador e qualquer cópia da página mostram o aviso, mas nunca chamam a Meta.
   var oficial = /(^|\.)trilhoenem\.com\.br$/.test(location.hostname);
   var carregado = false;
@@ -80,7 +80,7 @@
       aviso.innerHTML =
         '<p><strong>Podemos medir os nossos anúncios?</strong> Com o seu aceite, o Pixel da Meta guarda um cookie ' +
         'e avisa à Meta que você abriu esta página ou foi ao pagamento. Se você tem menos de 18 anos, escolha Recusar. ' +
-        'A página funciona igual nos dois casos. <a href="' + POLITICA + '">Política de Privacidade</a></p>' +
+        'A página funciona igual nos dois casos. <a href="' + POLITICA + '">Saiba mais</a></p>' +
         '<div><button type="button" data-valor="nao">Recusar</button><button type="button" data-valor="sim">Aceitar</button></div>';
       aviso.addEventListener('click', function (e) {
         var v = e.target.getAttribute('data-valor');
