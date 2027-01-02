@@ -179,30 +179,8 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <!-- medicao -->
-<script>
-  // Mesma medição da página do Trilho: Clarity sem cookie e Pixel da Meta, só no endereço oficial.
-  // O pixel mede visita e clique para pagar. Compras não são enviadas à Meta.
-  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-  window.fbq = window.fbq || function () {};
-  if (/(^|\.)trilhoenem\.com\.br$/.test(location.hostname)) {
-    (function (l, r, i) {
-      var t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-      var y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(document, 'script', 'zft12p7lhi');
-    window.fbq = undefined;
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1527320249271119');
-    fbq('track', 'PageView');
-  }
-  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-</script>
+<!-- Pixel da Meta, só depois do aceite. -->
+<script src="../assets/medicao.js"></script>
 <script defer src="../assets/origem.js" data-robo="https://kopen-vendas.kopen.workers.dev"></script>
 <!-- /medicao -->
 </head>
@@ -507,7 +485,8 @@
     </nav>
   <p>Trilho é um produto da Kopen Desenvolvimento Pessoal e Tecnologia Educacional Ltda., CNPJ 63.503.969/0001-03. Contato: <a href="mailto:contato@trilhoenem.com.br">contato@trilhoenem.com.br</a></p>
   <p><a href="https://app.trilhoenem.com.br/termos#politica-de-privacidade">Política de Privacidade</a></p>
-  <p>Esta página usa o Microsoft Clarity para medir como é lida e o Pixel da Meta para medir quem chega pelos anúncios. O pixel guarda um cookie da Meta no seu navegador e avisa à Meta quando a página é aberta e quando alguém clica para pagar. Não enviamos à Meta nome, e-mail nem dados de pagamento. A página também guarda no seu navegador, por até 30 dias, por onde você chegou e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada venda. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento.</p>
+  <p>Só com o seu aceite, esta página usa o Pixel da Meta para medir quem chega pelos anúncios: ele guarda um cookie no seu navegador e avisa à Meta quando a página é aberta e quando alguém clica para pagar. Não enviamos à Meta nome, e-mail nem dados de pagamento. <button type="button" data-preferencias-medicao>Preferências de medição</button></p>
+  <p>A página também guarda no seu navegador, por até 30 dias, por onde você chegou (um anúncio, o Instagram, um vídeo) e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada venda. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento.</p>
   <p>Curso independente, sem vínculo com o Instituto Tecnológico de Aeronáutica (ITA) e sem promessa de aprovação.</p>
 </div></footer>
 
@@ -529,14 +508,10 @@
   if (AULA1) { raiz.classList.add('tem-aula1'); document.querySelector('.js-aula1').href = AULA1; }
 
 
-  const medir = nome => window.clarity && window.clarity('event', nome);
+  // Ida ao pagamento. Só chega à Meta com o aceite: quem decide é assets/medicao.js.
   document.addEventListener('click', e => {
-    const a = e.target.closest('[data-evento]');
-    if (!a) return;
-    medir(a.dataset.evento);
-    if (CHECKOUT && a.classList.contains('js-comprar') && window.fbq) window.fbq('track', 'InitiateCheckout', { content_name: 'ITA por Dentro', currency: 'BRL', value: 97 });
+    if (CHECKOUT && e.target.closest('[data-evento].js-comprar')) window.medirPagamento({ content_name: 'ITA por Dentro', currency: 'BRL', value: 97 });
   });
-  document.getElementById('trecho-video').addEventListener('play', () => medir('ita_trecho_play'), { once: true });
 
   const botoes = document.querySelectorAll('#opcoes button'), retorno = document.getElementById('retorno');
   botoes.forEach(b => b.addEventListener('click', () => {
@@ -547,7 +522,6 @@
     t.textContent = b.dataset.t; p.textContent = b.dataset.p;
     retorno.replaceChildren(t, p);
     document.getElementById('medidas').setAttribute('visibility', 'visible');
-    medir(certa ? 'ita_teste_certa' : 'ita_teste_outra');
   }));
 
   const zoom = document.getElementById('zoom');

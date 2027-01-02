@@ -392,35 +392,9 @@
 </style>
 <script>
   document.documentElement.className += ' js';
-  // Microsoft Clarity, só nesta página e só no endereço oficial: a prévia no computador e
-  // qualquer cópia não contam visita. O app não usa (Política de Privacidade, item 2.4).
-  // O consentv2 com tudo negado faz o Clarity medir sem gravar cookie.
-  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-  if (/(^|\.)trilhoenem\.com\.br$/.test(location.hostname)) {
-    (function (l, r, i) {
-      var t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-      var y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(document, 'script', 'zft12p7lhi');
-  }
-  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-
-  // Pixel da Meta do Trilho (1527320249271119), separado do pixel do SIM. Mesma regra do
-  // Clarity: só no endereço oficial. Mede a visita e o clique para pagar, para os anúncios
-  // do Trilho. O app não carrega o pixel, e o robô de vendas não manda compras do Trilho à Meta.
-  window.fbq = window.fbq || function () {};
-  if (/(^|\.)trilhoenem\.com\.br$/.test(location.hostname)) {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq&&f.fbq.callMethod)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1527320249271119');
-    fbq('track', 'PageView');
-  }
 </script>
+<!-- Pixel da Meta, só depois do aceite. -->
+<script src="assets/medicao.js"></script>
   <!-- Origem das vendas: escreve de onde a visita veio nos links da Hotmart (sck e xcod). -->
   <script defer src="assets/origem.js" data-robo="https://kopen-vendas.kopen.workers.dev"></script>
 </head>
@@ -975,7 +949,8 @@
     </nav>
     <p>Trilho é um produto da Kopen Desenvolvimento Pessoal e Tecnologia Educacional Ltda., CNPJ 63.503.969/0001-03. Contato: <a href="mailto:contato@trilhoenem.com.br">contato@trilhoenem.com.br</a></p>
     <p><a href="https://app.trilhoenem.com.br/termos#termos-de-uso">Termos de Uso</a> · <a href="https://app.trilhoenem.com.br/termos#politica-de-privacidade">Política de Privacidade</a></p>
-    <p>Esta página usa o Microsoft Clarity para medir como é lida e o Pixel da Meta para medir quem chega pelos anúncios do Trilho no Instagram e no Facebook. O pixel guarda um cookie da Meta no seu navegador e avisa à Meta quando a página é aberta e quando alguém clica para pagar. Não enviamos à Meta nome, e-mail nem dados de pagamento. Ela também guarda no seu navegador, por até 30 dias, por onde você chegou (um anúncio, o Instagram, um vídeo) e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada assinatura. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento. O app não usa nenhuma dessas medições.</p>
+    <p>Só com o seu aceite, esta página usa o Pixel da Meta para medir quem chega pelos anúncios: ele guarda um cookie no seu navegador e avisa à Meta quando a página é aberta e quando alguém clica para pagar. Não enviamos à Meta nome, e-mail nem dados de pagamento. <button type="button" data-preferencias-medicao>Preferências de medição</button></p>
+    <p>A página também guarda no seu navegador, por até 30 dias, por onde você chegou (um anúncio, o Instagram, um vídeo) e cria um número de visita aleatório, que vale até você fechar a aba. Os dois seguem no link de pagamento da Hotmart e voltam com o aviso da compra, para sabermos qual canal trouxe cada assinatura. O registro fica num servidor da Kopen, na Cloudflare, sem nome, e-mail ou dados de pagamento. O app não usa nenhuma dessas medições.</p>
     <p>O Trilho não tem vínculo com o Inep nem com o Ministério da Educação. As questões do ENEM são provas públicas elaboradas pelo Inep.</p>
   </div>
 </footer>
@@ -1002,7 +977,6 @@
   // Cada botão recebe o link do plano dele. A origem da visita (sck) e o número da visita
   // (xcod) quem escreve é a etiqueta assets/origem.js, que junta a venda à visita no robô
   // de vendas da Kopen. O src não vai junto: com ele, a Hotmart pode deixar o sck de lado.
-  // Qual botão foi clicado segue nos eventos do Clarity (data-evento).
   (function () {
     document.querySelectorAll('.js-checkout').forEach(function (a) {
       var base = CHECKOUT[a.getAttribute('data-plano')];
@@ -1016,24 +990,15 @@
     }
   })();
 
-  // Eventos do Clarity. Botão de pagamento manda "assinar" e o nome dele (assinar_solo_resumo,
-  // assinar_familia_oferta...); botão que leva aos planos manda "ver_planos" e o nome dele
-  // (planos_topo, _abertura, _teste, _barra, _fechamento). O do WhatsApp manda "whatsapp",
-  // e os ícones do rodapé mandam "instagram", "tiktok" e "youtube".
+  // Ida ao pagamento, com o plano (Solo ou Família). Só chega à Meta com o aceite: quem decide é
+  // assets/medicao.js. Os botões de pagamento têm data-evento começando por "assinar_".
   document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('[data-evento]') : null;
+    var a = e.target.closest ? e.target.closest('[data-evento^="assinar_"]') : null;
     if (!a) return;
-    var nome = a.getAttribute('data-evento');
-    if (nome.indexOf('assinar_') === 0) {
-      window.clarity('event', 'assinar');
-      // Pixel da Meta: início do checkout, com o plano (Solo ou Família).
-      window.fbq('track', 'InitiateCheckout', {
-        content_name: nome.indexOf('familia') !== -1 ? 'Trilho Família' : 'Trilho Solo',
-        currency: 'BRL'
-      });
-    }
-    if (nome.indexOf('planos_') === 0) window.clarity('event', 'ver_planos');
-    window.clarity('event', nome);
+    window.medirPagamento({
+      content_name: a.getAttribute('data-plano') === 'familia' ? 'Trilho Família' : 'Trilho Solo',
+      currency: 'BRL'
+    });
   });
 
   // O teste de uma questão.
@@ -1075,9 +1040,6 @@
           : bloco('nomeado', 'Você marcou a ' + letra + ' · erro nomeado', b.getAttribute('data-erro'),
               [{ texto: b.getAttribute('data-texto') }, { texto: b.getAttribute('data-cond'), cond: true }]));
         retorno.hidden = false;
-        window.clarity('event', 'teste_respondeu');
-        window.clarity('event', acertou ? 'teste_certa' : 'teste_errada');
-        window.clarity('event', 'teste_alternativa_' + letra);
         if (window.innerWidth < 860) retorno.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
@@ -1219,7 +1181,6 @@
         img.src = el.currentSrc || el.src;
         img.alt = el.alt;
         zoom.showModal();
-        window.clarity('event', 'tela_ampliada');
       });
     });
     document.getElementById('zoom-fechar').addEventListener('click', function () { zoom.close(); });
